@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import AboutPage from './components/AboutPage';
+import NotFound from './components/NotFound';
 
 // Search crawler bot detection
 const isSearchBot = () => {
@@ -86,7 +87,7 @@ function App() {
         <Routes>
           <Route path="/" element={<MainPortfolio />} />
           <Route path="/about" element={<AboutPage theme={theme} />} />
-          <Route path="*" element={<MainPortfolio />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

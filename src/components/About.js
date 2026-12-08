@@ -212,12 +212,16 @@ const About = () => {
                 <div className="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.4)]"></div>
                 <h4 className="font-bold text-base sm:text-lg mt-1">AC Tech Institute</h4>
                 <p className="text-sm font-semibold text-cyan-600 dark:text-cyan-400">IT Instructor</p>
-                <p className="text-xs text-zinc-500 mt-1">January 2025 &ndash; July 2026</p>
+                <p className="text-xs text-zinc-500 mt-0.5">January 2025 &ndash; July 2026</p>
+                <div className="mt-2.5 pt-2 border-t border-zinc-200/40 dark:border-zinc-800/30">
+                  <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Full-Stack Web Developer</p>
+                  <p className="text-[11px] text-zinc-500">2023 &ndash; 2024</p>
+                </div>
                 <div className="mt-3 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 space-y-1.5 leading-relaxed">
                   <p>&bull; Deliver engaging and hands-on instruction in HTML, CSS, JavaScript and responsive web design to diverse student populations</p>
                   <p>&bull; Develop and maintain up-to-date curriculum and instructional materials aligned with current web development trends</p>
                   <p>&bull; Mentor students through capstone projects resulting in portfolio-ready web applications</p>
-                  <p>&bull; Assess performance and provide personalized feedback through one-on-one coaching and group mentoring</p>
+                  <p>&bull; Developed responsive web interfaces, user authentication workflows, and database integrations (2023–2024)</p>
                 </div>
               </div>
             </div>

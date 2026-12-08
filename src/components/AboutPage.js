@@ -192,7 +192,7 @@ const AboutPage = ({ theme }) => {
             <strong>Professionally</strong>, I architect and build enterprise multi-tenant systems, POS and inventory applications, and real-time community platforms at Darun Tech. My production engineering stack encompasses modern React (v19), Node.js, Express, MySQL, MongoDB, Laravel, and cloud architectures.
           </p>
           <p>
-            <strong>Independently</strong>, I actively research, develop, and deploy solutions in Machine Learning, Artificial Intelligence, and Data Science. My independent projects include intelligent computer vision systems (Sentinel AI with YOLOv8 &amp; OpenCV) and predictive NLP machine learning models (AI Personality Prediction with Scikit-learn &amp; FastAPI).
+            <strong>Independently</strong>, I actively research, develop, and deploy solutions in Machine Learning, Artificial Intelligence, and Data Science. My independent projects include intelligent computer vision systems (Hik-AI with YOLO26 &amp; Intel OpenVINO) and predictive NLP machine learning models (AI Personality Prediction with Scikit-learn &amp; FastAPI).
           </p>
           <p>
             Beyond software development, I actively mentor upcoming engineers, lead university initiatives as former General Secretary of the Steering Committee at LUCC (Leading University Computer Club), and contribute to open-source technologies.
@@ -235,7 +235,17 @@ const AboutPage = ({ theme }) => {
               </p>
             </div>
 
-            {/* AC Tech */}
+            {/* AC Tech IT Instructor */}
+            <div className="relative pl-5 border-l-2 border-zinc-300 dark:border-zinc-700">
+              <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-zinc-400"></div>
+              <h3 className="font-bold text-base">IT Instructor</h3>
+              <p className="text-xs text-zinc-500">AC Tech Institute &bull; Jan 2025 &ndash; Jul 2026</p>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                Delivered engaging instruction in HTML, CSS, JavaScript, and responsive design, mentoring students through capstone web projects.
+              </p>
+            </div>
+
+            {/* AC Tech Web Developer */}
             <div className="relative pl-5 border-l-2 border-zinc-300 dark:border-zinc-700">
               <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-zinc-400"></div>
               <h3 className="font-bold text-base">Full-Stack Web Developer</h3>

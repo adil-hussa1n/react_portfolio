@@ -34,11 +34,15 @@ import personality5 from '../img/personality_ai/5.png';
 import personality6 from '../img/personality_ai/6.png';
 import personality7 from '../img/personality_ai/7.png';
 
-import sential1 from '../img/sential_ai/1.png';
-import sential2 from '../img/sential_ai/2.png';
-import sential3 from '../img/sential_ai/3.png';
-import sential4 from '../img/sential_ai/4.png';
-import sential5 from '../img/sential_ai/5.png';
+import hik1 from '../img/hik_ai/1.png';
+import hik2 from '../img/hik_ai/2.png';
+import hik3 from '../img/hik_ai/3.png';
+import hik4 from '../img/hik_ai/4.png';
+import hik5 from '../img/hik_ai/5.png';
+import hik6 from '../img/hik_ai/6.png';
+import hik7 from '../img/hik_ai/7.png';
+import hik8 from '../img/hik_ai/8.png';
+import hik9 from '../img/hik_ai/9.png';
 
 import darunBusiness1 from '../img/darun_business/1.png';
 import darunBusiness2 from '../img/darun_business/2.png';
@@ -104,14 +108,14 @@ const projects = [
   },
   {
     id: 4,
-    src: sential1,
-    screenshots: [sential1, sential2, sential3, sential4, sential5],
-    title: 'Sentinel AI — Smart Camera Object Detection',
-    description: 'An intelligent computer vision & object detection system for real-time stream analysis.',
-    longDescription: 'Sentinel AI is an intelligent computer vision system leveraging Python, OpenCV, YOLOv8, and PyTorch to perform real-time video stream object recognition, perimeter threat monitoring, security violation log tracking, and instant automated alert triggers.',
-    technologies: ['Python', 'OpenCV', 'YOLOv8', 'PyTorch', 'Computer Vision', 'Deep Learning', 'FastAPI'],
+    src: hik1,
+    screenshots: [hik1, hik2, hik3, hik4, hik5, hik6, hik7, hik8, hik9],
+    title: 'Hik-AI — Local-First AI Surveillance for Hikvision CCTV',
+    description: 'Local-first AI surveillance system upgrading Hikvision DVR/NVR CCTV with real-time YOLO26 + Intel OpenVINO detection.',
+    longDescription: 'Hik-AI upgrades Hikvision DVR/NVR CCTV systems with real-time AI detection without replacing existing cameras or interrupting continuous DVR recording. It consumes read-only RTSP streams locally, runs Ultralytics YOLO26 accelerated with Intel OpenVINO (Iris Xe GPU & CPU), suppresses false alarms via temporal persistence and exclusion zones, enforces polygon intrusion, line-crossing, loitering, and threat rules, preserves SHA-256-verified evidence clips, and dispatches instant Telegram alerts.',
+    technologies: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'Intel OpenVINO', 'YOLO26', 'Computer Vision'],
     category: 'ai',
-    github: 'https://github.com/adil-hussa1n/Sentinel-AI',
+    github: 'https://github.com/adil-hussa1n/Hik-Ai',
     demo: null,
   },
   {
