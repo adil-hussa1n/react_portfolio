@@ -14,7 +14,7 @@ const NotFound = () => {
     }
 
     return () => {
-      document.title = "Adil Hussain (Adil) | Software Engineer • ML, AI & Data Science";
+      document.title = "Adil Hussain (Adil) | Software Engineer";
       if (metaRobots && prevRobots) {
         metaRobots.setAttribute('content', prevRobots);
       }

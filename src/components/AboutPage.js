@@ -19,7 +19,7 @@ import {
 
 const AboutPage = ({ theme }) => {
   useEffect(() => {
-    document.title = "About Adil Hussain (Adil) | Software Engineer • ML, AI & Data Science";
+    document.title = "About Adil Hussain (Adil) | Software Engineer";
     
     // Update meta description dynamically for /about
     let metaDesc = document.querySelector('meta[name="description"]');
@@ -39,7 +39,7 @@ const AboutPage = ({ theme }) => {
     window.scrollTo(0, 0);
 
     return () => {
-      document.title = "Adil Hussain (Adil) | Software Engineer • ML, AI & Data Science";
+      document.title = "Adil Hussain (Adil) | Software Engineer";
       if (canonical) {
         canonical.setAttribute("href", "https://www.adilhussa1n.online/");
       }
