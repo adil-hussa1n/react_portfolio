@@ -192,7 +192,7 @@ const AboutPage = ({ theme }) => {
             <strong>Professionally</strong>, I architect and build enterprise multi-tenant systems, POS and inventory applications, and real-time community platforms at Darun Tech. My production engineering stack encompasses modern React (v19), Node.js, Express, MySQL, MongoDB, Laravel, and cloud architectures.
           </p>
           <p>
-            <strong>Independently</strong>, I actively research, develop, and deploy solutions in Machine Learning, Artificial Intelligence, and Data Science. My independent projects include intelligent computer vision systems (Hik-AI with YOLO26 &amp; Intel OpenVINO) and predictive NLP machine learning models (AI Personality Prediction with Scikit-learn &amp; FastAPI).
+            <strong>Independently</strong>, I actively research, develop, and deploy solutions in Machine Learning, Artificial Intelligence, and Data Science. My independent projects include intelligent computer vision systems (Hik-AI with YOLO26 &amp; Intel OpenVINO) and explainable healthcare ML systems (CardioAI with Scikit-Learn, SHAP &amp; FastAPI).
           </p>
           <p>
             Beyond software development, I actively mentor upcoming engineers, lead university initiatives as former General Secretary of the Steering Committee at LUCC (Leading University Computer Club), and contribute to open-source technologies.

@@ -26,13 +26,11 @@ import indoor4 from '../img/indoor_management_system/4.png';
 import indoor5 from '../img/indoor_management_system/5.png';
 import indoor6 from '../img/indoor_management_system/6.png';
 
-import personality1 from '../img/personality_ai/1.png';
-import personality2 from '../img/personality_ai/2.png';
-import personality3 from '../img/personality_ai/3.png';
-import personality4 from '../img/personality_ai/4.png';
-import personality5 from '../img/personality_ai/5.png';
-import personality6 from '../img/personality_ai/6.png';
-import personality7 from '../img/personality_ai/7.png';
+import cardio1 from '../img/cardio_ai/1.png';
+import cardio2 from '../img/cardio_ai/2.png';
+import cardio3 from '../img/cardio_ai/3.png';
+import cardio4 from '../img/cardio_ai/4.png';
+import cardio5 from '../img/cardio_ai/5.png';
 
 import hik1 from '../img/hik_ai/1.png';
 import hik2 from '../img/hik_ai/2.png';
@@ -96,15 +94,15 @@ const projects = [
   },
   {
     id: 3,
-    src: personality1,
-    screenshots: [personality1, personality2, personality3, personality4, personality5, personality6, personality7],
-    title: 'AI Personality Predictor',
-    description: 'An NLP machine learning system classifying MBTI personality types from text.',
-    longDescription: 'AI Personality Predictor leverages Next.js 15, FastAPI, and scikit-learn. It processes raw user text or files through a spaCy/NLTK pipeline (URL removal, lemmatization, custom stop words) to predict MBTI types with confidence levels and full interactive Plotly probability breakdowns.',
-    technologies: ['Next.js 15', 'FastAPI', 'Python', 'scikit-learn', 'NLP', 'NLTK', 'spaCy', 'Plotly'],
+    src: cardio1,
+    screenshots: [cardio1, cardio2, cardio3, cardio4, cardio5],
+    title: 'CardioAI — Heart Disease Prediction & Explainer',
+    description: 'End-to-end ML system predicting coronary heart disease risk with explainable AI insights using SHAP.',
+    longDescription: 'CardioAI is a production-ready machine learning system designed to predict coronary heart disease risk. By analyzing patient clinical attributes, it evaluates risk probability (86.88% accuracy, 94.91% ROC-AUC with Logistic Regression) and provides explainable AI insights using SHAP Waterfall and beeswarm plots. Features a modular Python ML pipeline, a FastAPI REST service with SQLite logging, and an interactive Streamlit diagnostic dashboard with Plotly visualizations and PDF report exporting.',
+    technologies: ['Python', 'FastAPI', 'Streamlit', 'Scikit-Learn', 'SHAP', 'Plotly', 'Docker'],
     category: 'ai',
-    github: 'https://github.com/adil-hussa1n/AI-Personality-Prediction',
-    demo: 'https://ai-personality-prediction.vercel.app/',
+    github: 'https://github.com/adil-hussa1n/heart-disease-ai',
+    demo: 'https://heart-disease-ai-production.up.railway.app',
   },
   {
     id: 4,
