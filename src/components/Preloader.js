@@ -1,139 +1,283 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { FiCheck } from 'react-icons/fi';
 
-const steps = [
-  'Initializing Aurora environment...',
-  'Loading styling variables...',
-  'Building component elements...',
-  'Pre-loading images & assets...',
-  'Establishing secure link...',
-  'System ready.'
+const BOOT_STEPS = [
+  'Initializing portfolio runtime',
+  'Loading design tokens & fonts',
+  'Mounting project modules',
+  'Verifying assets & routes',
+  'System ready',
 ];
 
-const Preloader = () => {
-  const [loading, setLoading] = useState(0);
-  const [currentStep, setCurrentStep] = useState(0);
+const TOTAL_SEGMENTS = 12;
+const RING_RADIUS = 40;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-  const totalSegments = 10;
-  const activeSegments = Math.floor((loading / 100) * totalSegments);
+const Preloader = ({ onComplete, forceShow = false }) => {
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Increment progress
+    const prefersReduced =
+      !forceShow &&
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      if (onComplete) onComplete();
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const interval = setInterval(() => {
-      setLoading((prev) => {
+      setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        return prev + 1;
+        return Math.min(prev + 4, 100);
       });
-    }, 20);
+    }, 42);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => {
+      clearInterval(interval);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onComplete, forceShow]);
 
   useEffect(() => {
-    const stepIndex = Math.min(
-      Math.floor((loading / 100) * steps.length),
-      steps.length - 1
-    );
-    setCurrentStep(stepIndex);
-  }, [loading]);
+    if (progress < 100) return undefined;
+
+    const timer = setTimeout(() => {
+      if (onComplete) onComplete();
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [progress, onComplete]);
+
+  const isReady = progress === 100;
+  const activeSegments = Math.round((progress / 100) * TOTAL_SEGMENTS);
+  const currentStep = Math.min(
+    Math.floor((progress / 100) * BOOT_STEPS.length),
+    BOOT_STEPS.length - 1
+  );
+  const completedCount = isReady ? BOOT_STEPS.length : currentStep;
+  const ringDashOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[#040406] z-[99999] overflow-hidden">
-      {/* Subtle center glow only, no mesh gradient or dot grid */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-cyan-500/5 blur-[80px] rounded-full"></div>
+    <motion.div
+      id="site-preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Adil Hussain portfolio"
+      initial={{ opacity: 1 }}
+      exit={{
+        opacity: 0,
+        transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+      }}
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-white hero-bg-glow px-4 select-none overflow-hidden"
+    >
+      {/* Subtle Architectural Dot Grid */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 flex flex-col items-center max-w-sm w-full px-6">
-        
-        {/* Holographic Target Bounding Box & Developer Emblem */}
-        <div className="relative w-32 h-32 flex items-center justify-center mb-10">
-          {/* Breathing cyber background ring */}
-          <div className="absolute inset-2 rounded-full bg-gradient-to-br from-emerald-500/5 to-cyan-500/5 border border-zinc-800/40 animate-pulse-slow"></div>
-          
-          {/* Dynamic rotating outer compass points */}
-          <div className="absolute inset-0 border border-dashed border-zinc-800/40 rounded-2xl animate-spin-slow"></div>
+      {/* Ambient Violet Glow Behind Window */}
+      <div
+        className="pointer-events-none absolute w-[420px] h-[420px] rounded-full bg-[#7C4DE8]/[0.12] blur-3xl"
+        aria-hidden="true"
+      />
 
-          {/* Corner brackets frame */}
-          <div className="absolute inset-1.5 animate-pulse" style={{ animationDuration: '3s' }}>
-            {/* Top Left */}
-            <div className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-cyan-500 rounded-tl-md"></div>
-            {/* Top Right */}
-            <div className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-cyan-500 rounded-tr-md"></div>
-            {/* Bottom Left */}
-            <div className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-cyan-500 rounded-bl-md"></div>
-            {/* Bottom Right */}
-            <div className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-cyan-500 rounded-br-md"></div>
+      <motion.div
+        initial={{ opacity: 0.95, y: 10, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-[450px] w-full rounded-[24px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_32px_80px_-28px_rgba(124,77,232,0.28)] overflow-hidden"
+      >
+        {/* Top Window Chrome Bar */}
+        <div className="px-5 py-3.5 bg-[#FAF9FF] border-b border-slate-200/80 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
+            </div>
+            <span className="font-mono text-[11px] font-medium text-[#64748B] truncate">
+              portfolio.sys &mdash; boot
+            </span>
           </div>
 
-          {/* Glowing Code Emblem */}
-          <div className="relative font-mono text-4xl font-black tracking-widest bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(6,182,212,0.45)]">
-            &lt;/&gt;
-          </div>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] border shrink-0 transition-colors duration-200 ${
+              isReady
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                : 'bg-[#F7F3FF] text-[#6938D6] border-[#EFE7FF]'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isReady ? 'bg-emerald-500' : 'bg-[#7C4DE8] animate-pulse'
+              }`}
+              aria-hidden="true"
+            />
+            {isReady ? 'ONLINE' : 'BOOTING'}
+          </span>
         </div>
 
-        {/* Cyber Segmented Progress Bar */}
-        <div className="flex flex-col items-center w-full mb-8">
-          <div className="flex items-center gap-1.5 justify-center mb-3">
-            {[...Array(totalSegments)].map((_, i) => {
-              const isActive = i < activeSegments;
+        {/* Body */}
+        <div className="p-4 sm:p-6">
+          {/* Animated Orbital </> System Core */}
+          <div
+            className="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-5 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            {/* Slow Rotating Dashed Orbit Ring */}
+            <svg
+              viewBox="0 0 96 96"
+              className="absolute inset-0 w-full h-full animate-[spin_12s_linear_infinite]"
+            >
+              <circle
+                cx="48"
+                cy="48"
+                r="45"
+                fill="none"
+                stroke="#C4A5FF"
+                strokeWidth="1.2"
+                strokeDasharray="4 6"
+                strokeOpacity="0.8"
+              />
+            </svg>
+
+            {/* Progress Arc Ring */}
+            <svg
+              viewBox="0 0 96 96"
+              className="absolute inset-0 w-full h-full -rotate-90"
+            >
+              <circle
+                cx="48"
+                cy="48"
+                r={RING_RADIUS}
+                fill="none"
+                stroke="#EFE7FF"
+                strokeWidth="3.5"
+              />
+              <circle
+                cx="48"
+                cy="48"
+                r={RING_RADIUS}
+                fill="none"
+                stroke={isReady ? '#10B981' : '#7C4DE8'}
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray={RING_CIRCUMFERENCE}
+                strokeDashoffset={ringDashOffset}
+                className="transition-[stroke-dashoffset,stroke] duration-150 ease-out"
+              />
+            </svg>
+
+            {/* Inner Glowing Code Core */}
+            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7C4DE8] to-[#6938D6] text-white font-mono font-bold text-lg tracking-tight flex items-center justify-center shadow-[0_14px_30px_-8px_rgba(124,77,232,0.58)]">
+              &lt;/&gt;
+            </div>
+          </div>
+
+          {/* 12-Segment Gradient Progress Bar */}
+          <div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.1em] text-[#64748B]">
+                System Initialization
+              </span>
+              <span className="font-mono text-[14px] font-bold text-[#6938D6] tabular-nums">
+                {progress}%
+              </span>
+            </div>
+
+            <div
+              className="grid grid-cols-12 gap-1.5 mt-2.5"
+              aria-hidden="true"
+            >
+              {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => {
+                const isActive = i < activeSegments;
+                return (
+                  <span
+                    key={i}
+                    className={`h-2.5 rounded-full transition-all duration-150 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#7C4DE8] to-[#915EFF] shadow-[0_2px_10px_rgba(124,77,232,0.38)]'
+                        : 'bg-[#F3EEFF] border border-[#EFE7FF]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#64748B] tabular-nums">
+              <span>CORE_INIT</span>
+              <span>
+                STEPS {completedCount}/{BOOT_STEPS.length}
+              </span>
+              <span className={isReady ? 'text-emerald-600 font-semibold' : ''}>
+                {isReady ? 'READY' : 'LOADING'}
+              </span>
+            </div>
+          </div>
+
+          {/* High-Contrast Dark Midnight-Indigo Boot Terminal */}
+          <div className="mt-4 sm:mt-5 rounded-2xl bg-[#0E0D22] border border-[#7C4DE8]/25 p-3 sm:p-4 font-mono text-[11px] sm:text-[11.5px] space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            {BOOT_STEPS.slice(0, currentStep + 1).map((step, idx) => {
+              const isDone = idx < currentStep || isReady;
               return (
                 <div
-                  key={i}
-                  className={`w-4.5 h-8 skew-x-[-12deg] rounded-sm transition-all duration-300 ${
-                    isActive
-                      ? 'bg-gradient-to-t from-emerald-500 to-cyan-400 opacity-100 shadow-[0_0_10px_rgba(6,182,212,0.5)]'
-                      : 'bg-zinc-800/60 opacity-30 border border-zinc-700/20'
-                  }`}
-                />
+                  key={step}
+                  className="flex items-center justify-between gap-2 leading-snug"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    {isDone ? (
+                      <FiCheck
+                        className="w-3.5 h-3.5 text-emerald-400 shrink-0"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span
+                        className="text-[#A87BFF] font-bold w-3.5 text-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        &gt;
+                      </span>
+                    )}
+                    <span
+                      className={`truncate ${
+                        isDone
+                          ? 'text-slate-300'
+                          : 'text-white font-semibold'
+                      }`}
+                    >
+                      {step}
+                    </span>
+                    {!isDone && (
+                      <span
+                        className="inline-block w-1.5 h-3.5 bg-[#915EFF] animate-pulse shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+
+                  {isDone && (
+                    <span className="text-[10.5px] font-semibold text-emerald-400 shrink-0">
+                      [OK]
+                    </span>
+                  )}
+                </div>
               );
             })}
           </div>
-          
-          <div className="flex items-center justify-between w-full max-w-[210px] px-1 font-mono text-[10px] text-zinc-500">
-            <span>SYS_READY</span>
-            <span className="text-cyan-400 font-semibold tracking-wider">[{loading}%]</span>
-            <span>SEC_LINK</span>
-          </div>
         </div>
-
-        {/* Holographic console card */}
-        <div className="w-full bg-black/60 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-4 font-mono text-left shadow-2xl">
-          {/* Window header */}
-          <div className="flex items-center gap-1.5 border-b border-zinc-800/80 pb-2 mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-green-500/70"></span>
-            <span className="text-[10px] text-zinc-500 ml-2">sys_boot.log</span>
-          </div>
-
-          {/* Logs */}
-          <div className="space-y-1.5 text-xs">
-            {steps.slice(0, currentStep).map((step, idx) => (
-              <div key={idx} className="text-zinc-500 flex items-center gap-2">
-                <span className="text-emerald-500">✔</span>
-                <span>{step}</span>
-              </div>
-            ))}
-            <div className="text-cyan-400 flex items-center gap-2 animate-pulse">
-              <span className="text-cyan-500">&gt;</span>
-              <span>{steps[currentStep]}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Elegant branded subtext */}
-        <div className="mt-8 text-center">
-          <span className="text-xs uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500 font-medium">
-            Adil Hussain
-          </span>
-          <p className="text-[10px] font-mono text-zinc-600 dark:text-zinc-600 mt-1">
-            v3.5.0 // Aurora Edition
-          </p>
-        </div>
-
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

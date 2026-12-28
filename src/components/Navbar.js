@@ -1,149 +1,226 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FaMoon, FaSun } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiDownload, FiMenu, FiX } from 'react-icons/fi';
+import { PROFILE } from '../data/portfolioData';
 
-const Navbar = ({ theme, toggleTheme }) => {
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'portfolio', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Navbar = () => {
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const [activeLink, setActiveLink] = useState('home');
+  const [activeSection, setActiveSection] = useState('home');
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-      const sections = ['home', 'about', 'portfolio', 'contact'];
-      const scrollPosition = window.scrollY + 100;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveLink(sections[i]);
+      setScrolled(window.scrollY > 8);
+      if (!isHome) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const sections = ['home', ...NAV_ITEMS.map((item) => item.id)];
+      const scrollPosition = window.scrollY + 120;
+      let current = 'home';
+
+      for (let i = sections.length - 1; i >= 0; i -= 1) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPosition) {
+          current = sections[i];
           break;
         }
       }
+      setActiveSection(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  const handleSetActiveLink = (link) => {
-    setActiveLink(link);
-    if (isOpen) setIsOpen(false);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isHome]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
+
+  const getHref = (id) => (isHome ? `#${id}` : `/#${id}`);
+
+  const isNavItemActive = (id) => {
+    if (location.pathname === '/about') {
+      return id === 'about';
+    }
+    return activeSection === id;
   };
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed w-full z-50 transition-all duration-500 ${
-        scrolled
-          ? 'backdrop-blur-xl bg-white/70 dark:bg-surface-950/70 border-b border-zinc-200/50 dark:border-zinc-800/30 shadow-lg shadow-black/5'
-          : 'bg-transparent'
-      }`}
+    <header
+      className={`fixed top-0 inset-x-0 z-50 w-full border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${scrolled || isOpen
+        ? 'border-slate-200/90 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]'
+        : 'border-slate-200/60'
+        }`}
     >
-      <div className="max-w-7xl flex flex-wrap items-center justify-between mx-auto px-4 sm:px-6 py-4">
-        {/* Logo */}
-        <a href={isHome ? "#home" : "/"} id="nav-brand-logo" aria-label="Adil Hussain - Return to Home top" className="flex items-center space-x-2 group">
-          <span className="text-xl md:text-2xl font-bold tracking-tight aurora-text group-hover:opacity-80 transition-opacity">
-            ADIL
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-site mx-auto h-16 lg:h-[70px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4"
+      >
+        {/* Brand Lockup */}
+        <a
+          href={isHome ? '#home' : '/'}
+          id="nav-brand-logo"
+          aria-label="Adil Hussain — Return to top"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
+        >
+          <span className="w-8 h-8 rounded-lg bg-[#7C4DE8] group-hover:bg-[#6938D6] text-white font-display font-extrabold text-[13px] tracking-tight inline-flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(124,77,232,0.45)] transition-colors">
+            AH
           </span>
-          <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="font-display font-bold text-[15.5px] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#6938D6] transition-colors">
+            {PROFILE.name}
+          </span>
         </a>
 
-        {/* Right controls */}
-        <div className="flex items-center md:order-2 space-x-2 sm:space-x-3">
-          <button
-            id="theme-toggle-btn"
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/40 hover:border-zinc-300 dark:hover:border-zinc-700 backdrop-blur-md transition-all duration-300"
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? <FaSun className="text-amber-400" /> : <FaMoon className="text-zinc-500" />}
-          </button>
-
-          {/* Mobile menu button */}
-          <button
-            id="mobile-menu-toggle-btn"
-            onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex items-center p-2.5 justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-xl md:hidden bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/40 backdrop-blur-md transition-all duration-300"
-            aria-controls="mobile-menu"
-            aria-expanded={isOpen}
-          >
-            <span className="sr-only">Open main menu</span>
-            <div className="relative w-5 h-4">
-              <span className={`absolute h-0.5 w-5 bg-current transform transition-all duration-300 ${isOpen ? 'rotate-45 top-1.5' : 'top-0'}`}></span>
-              <span className={`absolute h-0.5 w-5 bg-current transform transition-all duration-300 ${isOpen ? 'opacity-0' : 'opacity-100'} top-1.5`}></span>
-              <span className={`absolute h-0.5 w-5 bg-current transform transition-all duration-300 ${isOpen ? '-rotate-45 top-1.5' : 'top-3'}`}></span>
-            </div>
-          </button>
-        </div>
-
-        {/* Desktop nav — pill indicator style */}
-        <div className="hidden md:flex items-center md:order-1">
-          <div className="relative flex items-center bg-white/40 dark:bg-zinc-900/30 backdrop-blur-md rounded-2xl p-1.5 border border-zinc-200/40 dark:border-zinc-800/30">
-            {['home', 'about', 'portfolio', 'contact'].map((item) => (
+        {/* Generously Spaced Desktop Links */}
+        <div className="hidden md:flex items-center md:gap-5 lg:gap-7 min-w-0">
+          {NAV_ITEMS.map((item) => {
+            const active = isNavItemActive(item.id);
+            return (
               <a
-                key={item}
-                id={`nav-link-${item}`}
-                href={isHome ? `#${item}` : `/#${item}`}
-                aria-label={`Navigate to ${item} section`}
-                onClick={() => handleSetActiveLink(item)}
-                className={`relative px-5 py-2 rounded-xl capitalize text-sm font-medium transition-all duration-300 ${
-                  activeLink === item
-                    ? 'text-white'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                }`}
+                key={item.id}
+                id={`nav-link-${item.id}`}
+                href={getHref(item.id)}
+                aria-current={active ? 'location' : undefined}
+                onClick={() => isHome && setActiveSection(item.id)}
+                className={`relative py-2 text-[14px] whitespace-nowrap shrink-0 transition-colors duration-150 ${active
+                  ? 'text-[#7C4DE8] font-semibold'
+                  : 'text-[#475569] font-medium hover:text-[#0F172A]'
+                  }`}
               >
-                {activeLink === item && (
+                {item.label}
+                {active && (
                   <motion.span
-                    layoutId="navPill"
-                    className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-xl shadow-lg shadow-cyan-500/20"
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                    layoutId="nav-active-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#7C4DE8] rounded-full"
                   />
                 )}
-                <span className="relative z-10">{item}</span>
               </a>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        {/* Mobile dropdown */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="w-full md:hidden overflow-hidden mt-3"
-              id="mobile-menu"
-            >
-              <ul className="flex flex-col p-3 rounded-2xl bg-white/80 dark:bg-surface-900/80 border border-zinc-200/50 dark:border-zinc-800/30 backdrop-blur-xl shadow-2xl space-y-1">
-                {['home', 'about', 'portfolio', 'contact'].map((item) => (
-                  <li key={item}>
-                    <a
-                      id={`mobile-nav-link-${item}`}
-                      href={isHome ? `#${item}` : `/#${item}`}
-                      aria-label={`Navigate to ${item} section`}
-                      onClick={() => handleSetActiveLink(item)}
-                      className={`block py-3 px-4 rounded-xl capitalize transition-all duration-300 text-center text-sm font-medium ${
-                        activeLink === item
-                          ? 'text-white bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-lg shadow-cyan-500/20'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/40'
+        {/* Desktop Actions */}
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <a
+            href={PROFILE.resumeUrl}
+            id="nav-resume-btn"
+            download={PROFILE.resumeDownloadName}
+            aria-label="Download Adil Hussain resume PDF"
+            className="hidden lg:inline-flex ds-btn-outline min-h-9 px-3.5 text-[13px]"
+          >
+            <FiDownload className="w-3.5 h-3.5" aria-hidden="true" />
+            Resume
+          </a>
+          <a
+            href={getHref('contact')}
+            id="nav-contact-cta"
+            className="ds-btn-primary min-h-9 px-4 text-[13px]"
+          >
+            Contact
+          </a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-controls="mobile-menu"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-xl text-[#0F172A] hover:bg-[#F7F3FF] hover:text-[#7C4DE8] transition-colors"
+        >
+          {isOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
+        </button>
+      </nav>
+
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden bg-white border-b border-slate-200/90 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.12)]"
+          >
+            <div className="max-w-site mx-auto px-4 py-4 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const active = isNavItemActive(item.id);
+                return (
+                  <a
+                    key={item.id}
+                    id={`mobile-nav-link-${item.id}`}
+                    href={getHref(item.id)}
+                    aria-current={active ? 'location' : undefined}
+                    onClick={() => {
+                      if (isHome) setActiveSection(item.id);
+                      setIsOpen(false);
+                    }}
+                    className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[15px] font-medium transition-colors ${active
+                      ? 'bg-[#F7F3FF] text-[#6938D6] border border-[#EFE7FF] font-semibold'
+                      : 'text-[#475569] hover:bg-slate-50 hover:text-[#0F172A]'
                       }`}
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+
+              <div className="pt-3 mt-2 border-t border-slate-200/80 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={PROFILE.resumeUrl}
+                  download={PROFILE.resumeDownloadName}
+                  onClick={() => setIsOpen(false)}
+                  className="ds-btn-outline min-h-[44px] px-4 text-sm w-full"
+                >
+                  <FiDownload className="w-4 h-4" aria-hidden="true" />
+                  Download Resume
+                </a>
+                <a
+                  href={getHref('contact')}
+                  onClick={() => setIsOpen(false)}
+                  className="ds-btn-primary min-h-[44px] px-4 text-sm w-full"
+                >
+                  Contact
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

@@ -1,229 +1,164 @@
-import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import Typewriter from 'typewriter-effect';
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaGithub, FaArrowDown, FaFolder, FaTerminal, FaCheckCircle } from 'react-icons/fa';
-import { FiMail } from 'react-icons/fi';
+import React from 'react';
+import { FaGithub, FaLinkedinIn, FaTwitter, FaFacebookF } from 'react-icons/fa';
+import {
+  FiArrowRight,
+  FiCode,
+  FiCpu,
+  FiDownload,
+  FiEye,
+  FiLayers,
+} from 'react-icons/fi';
+import HeroVisual from './HeroVisual';
+import { PROFILE, SOCIAL_LINKS } from '../data/portfolioData';
+
+const SOCIAL_ICONS = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  twitter: FaTwitter,
+  facebook: FaFacebookF,
+};
+
+const DOMAIN_HIGHLIGHTS = [
+  { label: 'Multi-Tenant SaaS Systems', icon: FiLayers },
+  { label: 'Full-Stack Web Architecture', icon: FiCode },
+  { label: 'Applied Machine Learning', icon: FiCpu },
+  { label: 'Computer Vision & Data Science', icon: FiEye },
+];
+
+const FACT_DOTS = [
+  { label: 'Production SaaS & Web', dot: 'bg-emerald-500' },
+  { label: 'Independent AI & ML', dot: 'bg-sky-500' },
+  { label: PROFILE.location, dot: 'bg-[#7C4DE8]' },
+];
 
 const Home = () => {
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-          if (containerRef.current) containerRef.current.classList.add('animate-fade-in');
-        }
-      },
-      { threshold: 0.1 }
-    );
-    const currentRef = sectionRef.current;
-    if (currentRef) observer.observe(currentRef);
-    return () => { if (currentRef) observer.unobserve(currentRef); };
-  }, []);
-
-  const scrollToNext = () => {
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) aboutSection.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="min-h-screen flex flex-col justify-center relative overflow-hidden pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-transparent text-zinc-900 dark:text-white"
+      aria-label="Introduction"
+      className="relative hero-bg-glow overflow-x-clip pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-16 xl:pt-32 xl:pb-20"
     >
-      <div ref={containerRef} className="container mx-auto max-w-7xl opacity-0 z-10 px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Subtle Ambient Floating Orbs */}
+      <div
+        className="pointer-events-none absolute -top-24 left-[12%] w-72 h-72 rounded-full bg-[#7C4DE8]/[0.07] blur-3xl animate-orbit-drift"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-[8%] w-64 h-64 rounded-full bg-sky-400/[0.06] blur-3xl animate-orbit-drift"
+        style={{ animationDelay: '-6s' }}
+        aria-hidden="true"
+      />
 
-          {/* Left Column — Text */}
-          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-            {/* Status badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-600 dark:text-emerald-400 font-medium text-xs sm:text-sm backdrop-blur-md">
-              <span className="text-base">⚡</span>
-              Software Engineer at Darun Tech
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
-              Hi, I'm <span className="aurora-text-glow">Adil Hussain</span>
-
-            </h1>
-
-            <div className="text-xl sm:text-2xl md:text-3xl font-mono text-zinc-500 dark:text-zinc-400 h-10 sm:h-12 flex justify-center lg:justify-start items-center">
-              <span className="text-emerald-500 mr-2">&gt;</span>
-              <Typewriter
-                options={{
-                  strings: [
-                    'Software Engineer',
-                    'Machine Learning & AI',
-                    'Data Science & Analytics',
-                    'Full-Stack Systems Architect'
-                  ],
-                  autoStart: true,
-                  loop: true,
-                  delay: 60,
-                  deleteSpeed: 40,
-                }}
-              />
-            </div>
-
-            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Software Engineer at Darun Tech Private Limited. Professionally engineering scalable software architectures, while independently researching and developing solutions across Machine Learning, Artificial Intelligence, and Data Science.
+      <div className="relative z-10 max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start lg:items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-6 hero-enter min-w-0 text-left">
+            <p className="ds-pill">
+              Full-Stack Engineering &amp; Applied AI
             </p>
 
-            <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start pt-2">
+            <h1 className="mt-3.5 font-display hero-title font-extrabold text-[#0F172A]">
+              <span className="block text-[14.5px] sm:text-[15.5px] font-sans font-semibold tracking-[-0.005em] text-[#475569] mb-1.5">
+                Hi, I&apos;m {PROFILE.name}
+              </span>
+              Building scalable{' '}
+              <span className="text-[#7C3AED]">web &amp; AI systems.</span>
+            </h1>
+
+            <p className="mt-3.5 text-[15px] sm:text-[16.5px] leading-[1.68] text-[#475569] max-w-[52ch]">
+              Software engineer focused on production multi-tenant SaaS
+              platforms and modern web applications, alongside independent work
+              in machine learning and computer vision.
+            </p>
+
+            {/* Primary & Secondary Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="#contact"
-                id="hero-contact-btn"
-                aria-label="Contact Adil Hussain"
-                className="btn-aurora px-6 py-3.5 rounded-xl flex items-center gap-2 text-sm sm:text-base font-semibold"
+                href="#portfolio"
+                id="hero-work-btn"
+                aria-label="View Adil Hussain's selected projects"
+                className="ds-btn-primary min-h-11 px-5 sm:px-6 text-sm group"
               >
-                <FiMail className="text-lg" /> Contact Me
+                View My Work
+                <FiArrowRight
+                  className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
-              <Link
-                to="/about"
-                id="hero-about-page-btn"
-                aria-label="View dedicated about page and biography of Adil Hussain"
-                className="btn-aurora-outline px-6 py-3.5 rounded-xl flex items-center gap-2 text-sm sm:text-base font-semibold bg-white/50 dark:bg-zinc-900/30 backdrop-blur-md"
-              >
-                About Me
-              </Link>
+
               <a
-                href="/resume10.pdf"
+                href={PROFILE.resumeUrl}
                 id="hero-resume-btn"
-                download="adil-hussain_resume.pdf"
-                aria-label="Download Adil Hussain Resume PDF"
-                className="btn-aurora-outline px-5 py-3.5 rounded-xl flex items-center gap-2 text-sm sm:text-base bg-white/50 dark:bg-zinc-900/30 backdrop-blur-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                download={PROFILE.resumeDownloadName}
+                aria-label="Download Adil Hussain's resume PDF"
+                className="ds-btn-outline min-h-11 px-5 sm:px-6 text-sm"
               >
-                Resume
+                <FiDownload className="w-4 h-4" aria-hidden="true" />
+                Download Resume
               </a>
             </div>
 
-            {/* Social links */}
-            <div className="flex gap-3 justify-center lg:justify-start pt-4">
-              {[
-                { url: "https://www.facebook.com/AD1LHUSSA1N/", icon: <FaFacebookF />, label: "Facebook" },
-                { url: "https://x.com/adil_hussa1n", icon: <FaTwitter />, label: "Twitter" },
-                { url: "https://www.linkedin.com/in/adil-hussa1n/", icon: <FaLinkedinIn />, label: "LinkedIn" },
-                { url: "https://github.com/adil-hussa1n", icon: <FaGithub />, label: "GitHub" }
-              ].map((item, idx) => (
-                <a
-                  key={idx}
-                  id={`hero-social-${item.label.toLowerCase()}`}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit Adil Hussain's ${item.label} profile`}
-                  className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/50 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/30 text-zinc-500 dark:text-zinc-400 backdrop-blur-md hover:border-cyan-500/40 hover:text-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300"
+            {/* 2x2 Structured Domain Highlight Tiles */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-[560px]">
+              {DOMAIN_HIGHLIGHTS.map(({ label, icon: Icon }) => (
+                <div
+                  key={label}
+                  className="rounded-xl bg-white/95 border border-slate-200/80 px-3.5 py-2.5 flex items-center gap-2.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] hover:border-[#DDCCFF] transition-colors"
                 >
-                  {item.icon}
-                </a>
+                  <span className="w-8 h-8 rounded-full bg-[#F7F3FF] border border-[#EFE7FF] text-[#7C4DE8] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="text-[13px] font-semibold text-[#0F172A] leading-snug">
+                    {label}
+                  </span>
+                </div>
               ))}
             </div>
-          </div>
 
-          {/* Right Column — 3D Floating Terminal */}
-          <div className="lg:col-span-5 order-1 lg:order-2">
-            <div className="perspective-container relative mx-auto max-w-sm sm:max-w-md lg:max-w-full">
-              {/* Aurora backglow */}
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 rounded-2xl filter blur-3xl opacity-60"></div>
+            {/* Bottom 3-Dot Factual Strip & Social Links */}
+            <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 max-w-[560px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {FACT_DOTS.map((fact) => (
+                  <span
+                    key={fact.label}
+                    className="inline-flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-medium text-[#334155]"
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${fact.dot} shrink-0`}
+                      aria-hidden="true"
+                    />
+                    {fact.label}
+                  </span>
+                ))}
+              </div>
 
-              {/* 3D Terminal */}
-              <div className="terminal-3d terminal rounded-2xl overflow-hidden shadow-2xl shadow-cyan-500/5 flex flex-col h-[400px] sm:h-[430px] font-mono text-xs sm:text-[13px]">
-
-                {/* Terminal header */}
-                <div className="bg-zinc-100/80 dark:bg-zinc-950/80 border-b border-zinc-200/60 dark:border-zinc-800/40 px-4 py-3 flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-                  </div>
-                  <div className="text-zinc-500 text-xs flex items-center gap-2">
-                    <FaTerminal className="text-emerald-500" />
-                    <span>adil@workspace</span>
-                  </div>
-                  <div className="w-12"></div>
-                </div>
-
-                <div className="flex flex-1 overflow-hidden">
-                  {/* Sidebar */}
-                  <div className="w-10 sm:w-12 bg-zinc-50/50 dark:bg-zinc-950/50 border-r border-zinc-200/40 dark:border-zinc-800/30 flex flex-col items-center py-4 space-y-4 text-zinc-400 dark:text-zinc-600">
-                    <FaFolder className="text-emerald-500 text-base sm:text-lg" />
-                    <FaTerminal className="text-base sm:text-lg hover:text-zinc-500 transition-colors cursor-pointer" />
-                  </div>
-
-                  {/* Code area */}
-                  <div className="flex-1 flex flex-col bg-white/30 dark:bg-zinc-950/20">
-                    {/* Tab bar */}
-                    <div className="flex bg-zinc-50/60 dark:bg-zinc-950/60 border-b border-zinc-200/40 dark:border-zinc-800/30">
-                      <div className="bg-white/80 dark:bg-zinc-900/60 text-emerald-600 dark:text-emerald-400 border-t-2 border-emerald-500 px-4 py-2 flex items-center gap-2 text-xs font-medium">
-                        <span className="text-cyan-500 font-bold">{'{}'}</span> adil.config.js
-                      </div>
-                    </div>
-
-                    {/* Code content */}
-                    <div className="flex-1 p-3.5 sm:p-4.5 overflow-hidden flex flex-col justify-between text-zinc-700 dark:text-zinc-300 leading-relaxed scrollbar-none">
-                      <div className="space-y-1.5 sm:space-y-2">
-                        <div className="text-zinc-400 text-[10px] mb-2 sm:mb-2.5">{"// Software Engineer & ML Profile"}</div>
-                        <div>
-                          <span className="text-violet-500">const</span> <span className="text-cyan-500">engineer</span> <span className="text-zinc-500">=</span> <span className="text-zinc-500">{'{'}</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">name</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Adil Hussain'</span><span className="text-zinc-500">,</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">role</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Software Engineer'</span><span className="text-zinc-500">,</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">company</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Darun Tech Pvt Ltd'</span><span className="text-zinc-500">,</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">location</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Sylhet, Bangladesh'</span><span className="text-zinc-500">,</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">independentWork</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Machine Learning, AI &amp; Data Science'</span><span className="text-zinc-500">,</span>
-                        </div>
-                        <div className="pl-4 sm:pl-5">
-                          <span className="text-emerald-500">craft</span><span className="text-zinc-500">:</span> <span className="text-amber-500">'Full Stack &amp; Intelligent Systems'</span>
-                        </div>
-                        <div>
-                          <span className="text-zinc-500">{'}'}</span><span className="text-violet-500">;</span>
-                        </div>
-                      </div>
-                      <div className="pt-2 sm:pt-2.5 border-t border-zinc-200/30 dark:border-zinc-800/30">
-                        <span className="text-violet-500">export default</span> <span className="text-cyan-500">engineer</span><span className="text-violet-500">;</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Status bar */}
-                <div className="bg-gradient-to-r from-emerald-600/90 to-cyan-600/90 text-white px-3 py-1 flex items-center justify-between text-[10px]">
-                  <div className="flex items-center gap-3">
-                    <span className="flex items-center gap-1"><FaCheckCircle className="text-emerald-200 animate-pulse" /> Live</span>
-                    <span>main</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span>UTF-8</span>
-                    <span>JavaScript</span>
-                  </div>
-                </div>
+              <div className="flex items-center gap-0.5 -ml-2 sm:ml-0">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = SOCIAL_ICONS[item.id];
+                  return (
+                    <a
+                      key={item.id}
+                      id={`hero-social-${item.id}`}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit Adil Hussain's ${item.label} profile`}
+                      className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors duration-150"
+                    >
+                      <Icon className="w-[15px] h-[15px]" aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
+
+          {/* Right Column — Interactive 3D Project Showcase */}
+          <div className="lg:col-span-6 w-full max-w-[600px] mx-auto lg:max-w-none hero-enter-delay">
+            <HeroVisual />
+          </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <button
-        id="hero-scroll-down-btn"
-        onClick={scrollToNext}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/30 backdrop-blur-md p-2.5 sm:p-3 rounded-full shadow-lg hover:shadow-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300 text-cyan-500 focus:outline-none"
-        aria-label="Scroll down to About section"
-      >
-        <FaArrowDown className="text-sm sm:text-base" />
-      </button>
     </section>
   );
 };

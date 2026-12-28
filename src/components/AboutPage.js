@@ -1,326 +1,339 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  FaArrowLeft, 
-  FaGithub, 
-  FaLinkedinIn, 
-  FaTwitter, 
-  FaFacebookF, 
-  FaGraduationCap, 
-  FaBriefcase, 
-  FaCode, 
-  FaServer, 
-  FaDatabase, 
-  FaBrain, 
-  FaEnvelope, 
-  FaFileDownload,
-  FaCheckCircle
-} from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaTwitter, FaFacebookF } from 'react-icons/fa';
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiAward,
+  FiBookOpen,
+  FiBriefcase,
+  FiDownload,
+  FiMail,
+} from 'react-icons/fi';
+import Reveal from './Reveal';
+import {
+  PROFILE,
+  SOCIAL_LINKS,
+  EXPERIENCE,
+  EDUCATION,
+  LEADERSHIP,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
-const AboutPage = ({ theme }) => {
+const SOCIAL_ICONS = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  twitter: FaTwitter,
+  facebook: FaFacebookF,
+};
+
+const AboutPage = () => {
   useEffect(() => {
-    document.title = "About Adil Hussain (Adil) | Software Engineer";
-    
-    // Update meta description dynamically for /about
-    let metaDesc = document.querySelector('meta[name="description"]');
+    document.title = 'About Adil Hussain (Adil) | Software Engineer';
+
+    const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
-        "content",
-        "Learn about Adil Hussain (Adil), Software Engineer at Darun Tech Private Limited and CSE graduate from Leading University, Sylhet. Specializing in full-stack architecture, with independent expertise in machine learning, artificial intelligence, and data science."
+        'content',
+        'Learn about Adil Hussain (Adil), Software Engineer at Darun Tech Private Limited and CSE graduate from Leading University, Sylhet. Specializing in full-stack architecture, with independent expertise in machine learning, artificial intelligence, and data science.'
       );
     }
-    
-    // Update canonical link
-    let canonical = document.querySelector('link[rel="canonical"]');
+
+    const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute("href", "https://www.adilhussa1n.online/about");
+      canonical.setAttribute('href', 'https://www.adilhussa1n.online/about');
     }
 
-    window.scrollTo(0, 0);
-
     return () => {
-      document.title = "Adil Hussain (Adil) | Software Engineer";
+      document.title = 'Adil Hussain (Adil) | Software Engineer';
       if (canonical) {
-        canonical.setAttribute("href", "https://www.adilhussa1n.online/");
+        canonical.setAttribute('href', 'https://www.adilhussa1n.online/');
       }
     };
   }, []);
 
-  const technicalSkills = [
-    {
-      category: "Frontend Development",
-      icon: <FaCode className="text-emerald-500" />,
-      skills: ["React.js", "React Native", "Next.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5/CSS3", "Zustand", "Redux"]
-    },
-    {
-      category: "Backend & Systems",
-      icon: <FaServer className="text-cyan-500" />,
-      skills: ["Node.js", "Express.js", "Laravel", "FastAPI", "Python", "RESTful APIs", "Socket.io", "Microservices"]
-    },
-    {
-      category: "Databases & Storage",
-      icon: <FaDatabase className="text-violet-500" />,
-      skills: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose", "Sequelize", "Supabase", "Firebase"]
-    },
-    {
-      category: "Machine Learning, AI & Data Science",
-      icon: <FaBrain className="text-amber-500" />,
-      skills: ["Machine Learning", "Data Science & Analytics", "Deep Learning & Vision (YOLOv8, OpenCV)", "Scikit-Learn", "Python", "FastAPI & Model Serving", "Pandas & NumPy", "Git & Docker"]
-    }
-  ];
-
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10 text-zinc-900 dark:text-white">
-      {/* Navigation Header */}
-      <div className="mb-10 flex items-center justify-between">
-        <Link
-          to="/"
-          id="about-back-home-btn"
-          className="btn-aurora-outline inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md transition-all hover:-translate-x-1"
-          aria-label="Back to Portfolio Homepage"
-        >
-          <FaArrowLeft className="text-xs" /> Back to Home
-        </Link>
-        <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider">
-          Profile &bull; adilhussa1n.online/about
-        </span>
-      </div>
+    <div className="bg-white pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+      <div className="max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Back Row */}
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200/80">
+          <Link
+            to="/"
+            id="about-back-home-btn"
+            aria-label="Back to portfolio homepage"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#475569] hover:text-[#7C4DE8] transition-colors"
+          >
+            <FiArrowLeft className="w-4 h-4" aria-hidden="true" />
+            Back to Home
+          </Link>
+          <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#64748B] hidden sm:inline">
+            adilhussa1n.online/about
+          </span>
+        </div>
 
-      {/* Hero Header Card */}
-      <div className="aurora-card spotlight-card animated-border-card rounded-3xl p-6 sm:p-10 mb-10">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          {/* Professional Photo */}
-          <div className="relative flex-shrink-0 group">
-            <div className="w-44 h-56 sm:w-52 sm:h-64 rounded-2xl overflow-hidden border-2 border-emerald-500/30 shadow-2xl shadow-cyan-500/10 relative z-10 bg-zinc-900">
-              <img
-                src="/images/adil-hussain.jpg"
-                alt="Adil Hussain (Adil) - Software Engineer at Darun Tech Private Limited"
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                onError={(e) => {
-                  e.target.src = "/og-image.png";
-                }}
-              />
+        {/* Profile Header Card */}
+        <div className="ds-card sm:p-8 hero-enter">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-4">
+              <div className="max-w-[220px] sm:max-w-[260px] md:max-w-full mx-auto rounded-2xl bg-[#FAF9FF] border border-slate-200/80 p-2.5 shadow-sm">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#F8FAFC]">
+                  <img
+                    src={PROFILE.portrait}
+                    alt="Adil Hussain — Software Engineer at Darun Tech Private Limited"
+                    width="768"
+                    height="1024"
+                    loading="eager"
+                    decoding="sync"
+                    className="w-full h-full object-cover object-top"
+                    onError={(e) => {
+                      e.target.src = '/og-image.png';
+                    }}
+                  />
+                </div>
+              </div>
             </div>
-            <div className="absolute -inset-2 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 rounded-3xl filter blur-xl opacity-30 group-hover:opacity-60 transition-opacity"></div>
+
+            <div className="md:col-span-8 space-y-4">
+              <p className="ds-pill">Profile &amp; Biography</p>
+              <h1 className="font-display section-title font-extrabold text-[#0F172A]">
+                Adil <span className="text-[#7C3AED]">Hussain</span>{' '}
+                <span className="sr-only">(Adil)</span>
+              </h1>
+              <p className="text-base sm:text-lg font-semibold text-[#6938D6]">
+                {PROFILE.role} at {PROFILE.company}
+              </p>
+              <p className="text-[15px] sm:text-base leading-[1.72] text-[#475569] max-w-xl">
+                Specializing in scalable enterprise systems and full-stack
+                architecture, while independently researching, developing, and
+                deploying solutions in machine learning, artificial intelligence,
+                and data science.
+              </p>
+
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href={PROFILE.resumeUrl}
+                  download={PROFILE.resumeDownloadName}
+                  className="ds-btn-primary min-h-11 px-5 text-sm"
+                >
+                  <FiDownload className="w-4 h-4" aria-hidden="true" />
+                  Download Resume
+                </a>
+                <a
+                  href={`mailto:${PROFILE.workEmail}`}
+                  className="ds-btn-outline min-h-11 px-4 text-sm"
+                >
+                  <FiMail className="w-4 h-4" aria-hidden="true" />
+                  {PROFILE.workEmail}
+                </a>
+              </div>
+
+              <div className="pt-1 flex items-center gap-1 -ml-2">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = SOCIAL_ICONS[item.id];
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Adil Hussain ${item.label} profile`}
+                      className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors"
+                    >
+                      <Icon className="w-[17px] h-[17px]" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
+        </div>
 
-          {/* Profile Identity Details */}
-          <div className="text-center md:text-left space-y-3 flex-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Software Engineer at Darun Tech Private Limited
-            </div>
-            
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-              Adil Hussain <span className="sr-only">(Adil)</span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-              Software Engineer at Darun Tech Private Limited, specializing in scalable enterprise systems and full-stack architecture. Independently researching, developing, and deploying solutions in Machine Learning, Artificial Intelligence, and Data Science.
+        {/* Professional Biography Card */}
+        <Reveal className="ds-card sm:p-8 space-y-4">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+            Professional <span className="text-[#7C3AED]">Biography</span>
+          </h2>
+          <div className="space-y-4 text-[15.5px] sm:text-base leading-[1.75] text-[#475569] max-w-[70ch]">
+            <p>
+              Based in {PROFILE.location}, I hold a B.Sc. in Computer Science
+              &amp; Engineering from{' '}
+              <strong className="font-semibold text-[#0F172A]">
+                Leading University
+              </strong>{' '}
+              and work across production full-stack engineering and independent
+              applied AI projects.
             </p>
-
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-              <a
-                href="/resume10.pdf"
-                download="adil-hussain_resume.pdf"
-                className="btn-aurora inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/20"
-              >
-                <FaFileDownload /> Download Resume
-              </a>
-              <a
-                href="mailto:adil@daruntech.com"
-                className="btn-aurora-outline inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/50 dark:bg-zinc-900/40"
-              >
-                <FaEnvelope /> adil@daruntech.com
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center justify-center md:justify-start gap-3 pt-3">
-              <a
-                href="https://www.linkedin.com/in/adil-hussa1n/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Adil Hussain LinkedIn Profile"
-                className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300 hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
-              >
-                <FaLinkedinIn />
-              </a>
-              <a
-                href="https://github.com/adil-hussa1n"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Adil Hussain GitHub Profile"
-                className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300 hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
-              >
-                <FaGithub />
-              </a>
-              <a
-                href="https://x.com/adil_hussa1n"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Adil Hussain Twitter Profile"
-                className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300 hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
-              >
-                <FaTwitter />
-              </a>
-              <a
-                href="https://www.facebook.com/AD1LHUSSA1N/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Adil Hussain Facebook Profile"
-                className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300 hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
-              >
-                <FaFacebookF />
-              </a>
-            </div>
+            <p>
+              <strong className="font-semibold text-[#0F172A]">
+                Professionally,
+              </strong>{' '}
+              I architect and build enterprise multi-tenant systems, POS and
+              inventory applications, and real-time community platforms at Darun
+              Tech. My production engineering stack encompasses modern React
+              (v19), Node.js, Express, MySQL, MongoDB, Laravel, and cloud
+              architectures.
+            </p>
+            <p>
+              <strong className="font-semibold text-[#0F172A]">
+                Independently,
+              </strong>{' '}
+              I actively research, develop, and deploy solutions in Machine
+              Learning, Artificial Intelligence, and Data Science. My
+              independent projects include intelligent computer vision systems
+              (Hik-AI with YOLO26 &amp; Intel OpenVINO) and explainable
+              healthcare ML systems (CardioAI with Scikit-Learn, SHAP &amp;
+              FastAPI).
+            </p>
+            <p>
+              Beyond software development, I actively mentor upcoming engineers,
+              led university initiatives as former General Secretary of the
+              Steering Committee at LUCC (Leading University Computer Club), and
+              contribute to open-source technologies.
+            </p>
           </div>
-        </div>
-      </div>
+        </Reveal>
 
-      {/* Biography Section */}
-      <div className="aurora-card spotlight-card animated-border-card rounded-3xl p-6 sm:p-8 mb-10 space-y-4">
-        <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-3">
-          <span className="w-2.5 h-6 rounded-full bg-emerald-500"></span>
-          Professional Biography
-        </h2>
-        <div className="text-zinc-600 dark:text-zinc-300 space-y-3.5 leading-relaxed text-sm sm:text-base">
-          <p>
-            I am Adil Hussain, a Software Engineer at <strong>Darun Tech Private Limited</strong> and a Computer Science &amp; Engineering graduate from <strong>Leading University, Sylhet</strong>.
-          </p>
-          <p>
-            <strong>Professionally</strong>, I architect and build enterprise multi-tenant systems, POS and inventory applications, and real-time community platforms at Darun Tech. My production engineering stack encompasses modern React (v19), Node.js, Express, MySQL, MongoDB, Laravel, and cloud architectures.
-          </p>
-          <p>
-            <strong>Independently</strong>, I actively research, develop, and deploy solutions in Machine Learning, Artificial Intelligence, and Data Science. My independent projects include intelligent computer vision systems (Hik-AI with YOLO26 &amp; Intel OpenVINO) and explainable healthcare ML systems (CardioAI with Scikit-Learn, SHAP &amp; FastAPI).
-          </p>
-          <p>
-            Beyond software development, I actively mentor upcoming engineers, lead university initiatives as former General Secretary of the Steering Committee at LUCC (Leading University Computer Club), and contribute to open-source technologies.
-          </p>
-        </div>
-      </div>
-
-      {/* Professional Experience & Education Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-        {/* Experience */}
-        <div className="aurora-card spotlight-card animated-border-card rounded-3xl p-6 sm:p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 bg-violet-500/10 border border-violet-500/20 rounded-xl text-violet-500">
-              <FaBriefcase className="text-xl" />
-            </div>
-            <h2 className="text-xl font-bold">Experience</h2>
-          </div>
-
-          <div className="space-y-6">
-            {/* Darun Tech Full Time */}
-            <div className="relative pl-5 border-l-2 border-emerald-500">
-              <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-emerald-500"></div>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                CURRENT ROLE
+        {/* Experience & Education Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Reveal className="ds-card sm:p-7">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="ds-tile w-10 h-10">
+                <FiBriefcase className="w-[18px] h-[18px]" aria-hidden="true" />
               </span>
-              <h3 className="font-bold text-base mt-1">Software Engineer</h3>
-              <p className="text-xs text-zinc-500">Darun Tech Private Limited &bull; Oct 2026 &ndash; Present</p>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                Architecting core SaaS services, multi-tenant POS platforms, and automated workflow engines.
-              </p>
+              <h2 className="font-display text-lg font-bold text-[#0F172A]">
+                Experience
+              </h2>
             </div>
 
-            {/* AC Tech IT Instructor */}
-            <div className="relative pl-5 border-l-2 border-zinc-300 dark:border-zinc-700">
-              <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-zinc-400"></div>
-              <h3 className="font-bold text-base">IT Instructor</h3>
-              <p className="text-xs text-zinc-500">AC Tech Institute &bull; Jan 2025 &ndash; Jul 2026</p>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                Delivered engaging instruction in HTML, CSS, JavaScript, and responsive design, mentoring students through capstone web projects.
-              </p>
+            <div className="space-y-4">
+              {EXPERIENCE.map((item) => (
+                <div key={item.id} className="ds-panel">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-[#64748B] tabular-nums">
+                      {item.period}
+                    </span>
+                    {item.current && (
+                      <span className="ds-badge-emerald">Current Role</span>
+                    )}
+                  </div>
+                  <h3 className="font-display text-base font-bold text-[#0F172A] mt-2">
+                    {item.role}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#6938D6] mt-0.5">
+                    {item.company}
+                  </p>
+                  <p className="text-sm leading-[1.68] text-[#475569] mt-2">
+                    {item.summary}
+                  </p>
+                </div>
+              ))}
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={0.04} className="ds-card sm:p-7">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="ds-tile w-10 h-10">
+                <FiBookOpen className="w-[18px] h-[18px]" aria-hidden="true" />
+              </span>
+              <h2 className="font-display text-lg font-bold text-[#0F172A]">
+                Education &amp; Leadership
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {EDUCATION.map((item) => (
+                <div key={item.id} className="ds-panel">
+                  <p className="font-mono text-xs text-[#64748B] tabular-nums">
+                    {item.period} &middot; {item.location}
+                  </p>
+                  <h3 className="font-display text-base font-bold text-[#0F172A] mt-2">
+                    {item.credential}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#6938D6] mt-0.5">
+                    {item.institution}
+                  </p>
+                  <p className="text-sm leading-[1.68] text-[#475569] mt-2">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+
+              {LEADERSHIP.map((item) => (
+                <div key={item.id} className="ds-panel">
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#64748B] tabular-nums">
+                    <FiAward className="w-3.5 h-3.5 text-[#7C4DE8]" aria-hidden="true" />
+                    <span>{item.period}</span>
+                  </div>
+                  <h3 className="font-display text-base font-bold text-[#0F172A] mt-2">
+                    {item.role}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#6938D6] mt-0.5">
+                    {item.organization}
+                  </p>
+                  <p className="text-sm leading-[1.68] text-[#475569] mt-2">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
-        {/* Education & Leadership */}
-        <div className="aurora-card spotlight-card animated-border-card rounded-3xl p-6 sm:p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-500">
-              <FaGraduationCap className="text-xl" />
-            </div>
-            <h2 className="text-xl font-bold">Education & Leadership</h2>
-          </div>
-
-          <div className="space-y-6">
-            {/* Degree */}
-            <div className="relative pl-5 border-l-2 border-cyan-500">
-              <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-cyan-500"></div>
-              <h3 className="font-bold text-base">B.Sc. in Computer Science & Engineering</h3>
-              <p className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">Leading University, Sylhet</p>
-              <p className="text-xs text-zinc-500">Graduation: May 2025</p>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                Focused on software architecture, algorithms, distributed databases, machine learning, and computer vision.
-              </p>
-            </div>
-
-            {/* LUCC Leadership */}
-            <div className="relative pl-5 border-l-2 border-zinc-300 dark:border-zinc-700">
-              <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-zinc-400"></div>
-              <h3 className="font-bold text-base">General Secretary, Steering Committee</h3>
-              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Leading University Computer Club (LUCC)</p>
-              <p className="text-xs text-zinc-500">2024 &ndash; 2025</p>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                Directed tech symposiums, inter-university hackathons, programming workshops, and peer mentorship programs.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Technical Expertise Grid */}
-      <div className="aurora-card spotlight-card animated-border-card rounded-3xl p-6 sm:p-8 mb-10">
-        <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-3 mb-6">
-          <span className="w-2.5 h-6 rounded-full bg-cyan-500"></span>
-          Technical Competencies
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {technicalSkills.map((cat, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-zinc-50/50 dark:bg-zinc-950/40 border border-zinc-200/50 dark:border-zinc-800/30">
-              <div className="flex items-center gap-2 mb-3">
-                {cat.icon}
-                <h3 className="font-bold text-xs sm:text-sm">{cat.category}</h3>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {cat.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/40 text-zinc-700 dark:text-zinc-300"
-                  >
-                    <FaCheckCircle className="text-[9px] text-emerald-500" /> {skill}
+        {/* Technical Competencies Card */}
+        <Reveal className="ds-card sm:p-8">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A] mb-6">
+            Technical <span className="text-[#7C3AED]">Competencies</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+            {SKILL_CATEGORIES.map((category, idx) => (
+              <div
+                key={category.id}
+                className="border-t-2 border-[#7C4DE8]/20 pt-4 space-y-2"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-[15px] font-bold text-[#0F172A]">
+                    {category.title}
+                  </h3>
+                  <span className="font-mono text-[11px] font-medium text-[#6938D6] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
-                ))}
+                </div>
+                <p className="text-[14px] leading-[1.68] text-[#475569]">
+                  {category.skills.join(', ')}
+                </p>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
+            ))}
+          </div>
+        </Reveal>
 
-      {/* Bottom CTA Card */}
-      <div className="text-center p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 border border-cyan-500/20">
-        <h3 className="text-xl font-bold mb-2">Want to build something impactful together?</h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-lg mx-auto mb-6">
-          I am always open to engineering challenges, high-scale SaaS architectures, and applied AI initiatives.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            to="/#contact"
-            className="btn-aurora px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
-          >
-            Get In Touch
-          </Link>
-          <Link
-            to="/#portfolio"
-            className="btn-aurora-outline px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 bg-white/60 dark:bg-zinc-900/40"
-          >
-            View Projects Showcase
-          </Link>
-        </div>
+        {/* CTA Panel */}
+        <Reveal className="rounded-2xl bg-[#FAF9FF] border border-[#EFE7FF] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#0F172A]">
+              Want to build something{' '}
+              <span className="text-[#7C3AED]">impactful</span> together?
+            </h2>
+            <p className="mt-1.5 text-[15px] text-[#475569] max-w-md">
+              Open to software engineering roles, scalable SaaS systems, and
+              applied AI collaborations.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 flex-shrink-0">
+            <Link
+              to="/#contact"
+              className="ds-btn-primary min-h-11 px-5 text-sm"
+            >
+              Get In Touch
+              <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/#portfolio"
+              className="ds-btn-outline min-h-11 px-4 text-sm"
+            >
+              View Projects
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -1,20 +1,19 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHome, FaUser } from 'react-icons/fa';
+import { FiArrowLeft, FiUser } from 'react-icons/fi';
 
 const NotFound = () => {
   useEffect(() => {
-    document.title = "404 - Page Not Found | Adil Hussain";
+    document.title = '404 - Page Not Found | Adil Hussain';
 
-    // Set noindex meta tag for error page to prevent indexing
-    let metaRobots = document.querySelector('meta[name="robots"]');
+    const metaRobots = document.querySelector('meta[name="robots"]');
     const prevRobots = metaRobots ? metaRobots.getAttribute('content') : null;
     if (metaRobots) {
       metaRobots.setAttribute('content', 'noindex, nofollow');
     }
 
     return () => {
-      document.title = "Adil Hussain (Adil) | Software Engineer";
+      document.title = 'Adil Hussain (Adil) | Software Engineer';
       if (metaRobots && prevRobots) {
         metaRobots.setAttribute('content', prevRobots);
       }
@@ -22,38 +21,30 @@ const NotFound = () => {
   }, []);
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 relative z-10 text-zinc-900 dark:text-white py-24">
-      <div className="max-w-lg w-full text-center space-y-6 aurora-card spotlight-card animated-border-card rounded-3xl p-8 sm:p-12">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-tr from-emerald-500/20 via-cyan-500/20 to-violet-500/20 border border-cyan-500/30 text-3xl font-mono font-bold text-cyan-400">
-          404
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          Page Not <span className="aurora-text">Found</span>
+    <section className="min-h-[75vh] hero-bg-glow flex items-center justify-center px-5 sm:px-6 pt-28 pb-20">
+      <div className="ds-card max-w-md w-full text-center sm:p-10">
+        <span className="ds-pill">Error 404</span>
+        <h1 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F172A]">
+          Page <span className="text-[#7C3AED]">not found</span>
         </h1>
-
-        <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-          The page or resource you are looking for doesn't exist, has been removed, or moved to a different URL.
+        <p className="mt-3 text-[15px] leading-[1.68] text-[#475569]">
+          The page you are looking for does not exist, has been removed, or has
+          moved to a different address.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-          <Link
-            to="/"
-            className="btn-aurora px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-cyan-500/20"
-          >
-            <FaHome /> Return to Home
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link to="/" className="ds-btn-primary min-h-11 px-5 text-sm">
+            <FiArrowLeft className="w-4 h-4" aria-hidden="true" />
+            Return Home
           </Link>
-          <Link
-            to="/about"
-            className="btn-aurora-outline px-5 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2 bg-white/50 dark:bg-zinc-900/40"
-          >
-            <FaUser /> About Adil
+          <Link to="/about" className="ds-btn-outline min-h-11 px-4 text-sm">
+            <FiUser className="w-4 h-4" aria-hidden="true" />
+            About Adil
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default NotFound;
-
