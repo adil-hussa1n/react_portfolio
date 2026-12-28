@@ -48,10 +48,25 @@ const SIGNAL_BARS = [
   { color: 'bg-[#A87BFF]', delay: '0.6s', height: 'h-3.5' },
 ];
 
-const HeroVisual = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
+  const [internalIndex, setInternalIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [sheenPos, setSheenPos] = useState({ x: 50, y: 40 });
+
+  const activeIndex =
+    typeof controlledIndex === 'number' ? controlledIndex : internalIndex;
+
+  const setActive = useCallback(
+    (idx) => {
+      if (onSelectSlide) {
+        onSelectSlide(idx);
+      } else {
+        setInternalIndex(idx);
+      }
+    },
+    [onSelectSlide]
+  );
 
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
@@ -73,10 +88,10 @@ const HeroVisual = () => {
   useEffect(() => {
     if (prefersReducedMotion || isPaused) return undefined;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
+      setActive((activeIndex + 1) % SHOWCASE_SLIDES.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [prefersReducedMotion, isPaused]);
+  }, [prefersReducedMotion, isPaused, activeIndex, setActive]);
 
   const handlePointerMove = useCallback(
     (e) => {
@@ -86,6 +101,7 @@ const HeroVisual = () => {
       const py = (e.clientY - rect.top) / rect.height;
       rawRotateX.set((0.5 - py) * 8);
       rawRotateY.set((px - 0.5) * 10);
+      setSheenPos({ x: Math.round(px * 100), y: Math.round(py * 100) });
     },
     [prefersReducedMotion, rawRotateX, rawRotateY]
   );
@@ -94,13 +110,14 @@ const HeroVisual = () => {
     setIsPaused(false);
     rawRotateX.set(0);
     rawRotateY.set(0);
+    setSheenPos({ x: 50, y: 40 });
   }, [rawRotateX, rawRotateY]);
 
   const activeSlide = SHOWCASE_SLIDES[activeIndex];
 
   return (
     <div
-      className="rounded-[22px] bg-white border border-slate-200/90 p-2.5 sm:p-3.5 shadow-[0_24px_60px_-24px_rgba(124,77,232,0.20)]"
+      className="rounded-[22px] bg-white border border-slate-200/90 p-2.5 sm:p-3.5 shadow-[0_28px_70px_-28px_rgba(124,77,232,0.24)]"
       onPointerEnter={() => setIsPaused(true)}
       onPointerLeave={handlePointerLeave}
     >
@@ -123,10 +140,10 @@ const HeroVisual = () => {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => setActive(idx)}
                 className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[#7C4DE8] text-white shadow-sm'
+                    ? 'bg-gradient-to-b from-[#8658F0] to-[#7442E3] text-white shadow-sm'
                     : 'bg-[#F7F3FF] text-[#6938D6] border border-[#EFE7FF] hover:bg-[#EFE7FF]'
                 }`}
               >
@@ -159,6 +176,15 @@ const HeroVisual = () => {
               style={{
                 backgroundImage:
                   'radial-gradient(ellipse 68% 60% at 52% 42%, rgba(124,77,232,0.34) 0%, rgba(56,189,248,0.12) 48%, rgba(13,11,33,0) 78%)',
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Live Cursor-Tracking Specular Glass Sheen */}
+            <div
+              className="pointer-events-none absolute inset-0 transition-[background] duration-150"
+              style={{
+                background: `radial-gradient(320px circle at ${sheenPos.x}% ${sheenPos.y}%, rgba(168,123,255,0.18), transparent 65%)`,
               }}
               aria-hidden="true"
             />
@@ -212,8 +238,19 @@ const HeroVisual = () => {
             </motion.div>
           </div>
 
+          {/* Animated Auto-Play Progress Rail */}
+          <div className="h-[2px] w-full bg-white/10 overflow-hidden" aria-hidden="true">
+            {!prefersReducedMotion && (
+              <div
+                key={activeSlide.id}
+                className="h-full w-full bg-gradient-to-r from-[#7C4DE8] via-[#A87BFF] to-[#38BDF8] animate-progress-sweep"
+                style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+              />
+            )}
+          </div>
+
           {/* Integrated Bottom HUD Footer (Zero Overlap) */}
-          <div className="relative z-10 border-t border-white/10 bg-[#120F2D]/95 px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+          <div className="relative z-10 bg-[#120F2D]/95 px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className="hidden sm:flex items-end gap-0.5 h-4 shrink-0"
@@ -253,7 +290,7 @@ const HeroVisual = () => {
         {STACK_CHIPS.map((label) => (
           <div
             key={label}
-            className="rounded-full bg-[#FAF9FF] border border-slate-200/80 px-2.5 py-1.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-[11.5px] font-semibold text-[#1E293B] hover:border-[#DDCCFF] transition-colors"
+            className="rounded-full bg-[#FAF9FF] border border-slate-200/80 px-2.5 py-1.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-[11.5px] font-semibold text-[#1E293B] hover:border-[#DDCCFF] hover:bg-[#F7F3FF] transition-colors"
           >
             <span
               className="w-1.5 h-1.5 rounded-full bg-[#7C4DE8] shrink-0"

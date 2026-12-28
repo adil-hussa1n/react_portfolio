@@ -25,17 +25,27 @@ const Experience = () => {
           </p>
         </Reveal>
 
-        {/* Work Experience Ledger */}
+        {/* Work Experience Precision Vertical Timeline */}
         <div className="mt-12">
-          <p className="ds-label mb-4">Work Experience</p>
+          <p className="ds-label mb-6">Work Experience</p>
 
-          <div className="border-t border-slate-200/85 divide-y divide-slate-200/85">
+          <div className="relative pl-6 sm:pl-9 border-l-2 border-[#EFE7FF] space-y-6">
             {EXPERIENCE.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.04}>
-                <article className="py-6 sm:py-8 lg:py-9">
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8">
+              <Reveal key={item.id} delay={idx * 0.04} className="relative">
+                {/* Timeline Spine Node */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[31px] sm:-left-[43px] top-6 w-3.5 h-3.5 rounded-full border-2 border-white ${
+                    item.current
+                      ? 'bg-emerald-500 ring-4 ring-emerald-500/20'
+                      : 'bg-[#7C4DE8] ring-4 ring-[#F7F3FF]'
+                  }`}
+                />
+
+                <article className="ds-card card-elevate p-5 sm:p-7">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
                     <div className="md:col-span-4 space-y-1.5">
-                      <p className="font-mono text-[13.5px] font-medium text-[#0F172A] tabular-nums">
+                      <p className="font-mono text-[13px] sm:text-[13.5px] font-medium text-[#0F172A] tabular-nums">
                         {item.period}
                       </p>
                       <p className="text-[13.5px] text-[#64748B]">
@@ -56,7 +66,7 @@ const Experience = () => {
                         {item.company}
                       </p>
 
-                      <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.72] text-[#475569]">
+                      <ul className="mt-4 space-y-2.5 text-[15px] sm:text-[15.5px] leading-[1.7] text-[#475569]">
                         {item.highlights.map((point, pIdx) => (
                           <li key={pIdx} className="flex items-start gap-3">
                             <span
@@ -75,15 +85,19 @@ const Experience = () => {
           </div>
         </div>
 
-        {/* Education & Leadership */}
-        <div className="mt-10 pt-10 border-t border-slate-200/85">
+        {/* Education & Leadership Studio Cards */}
+        <div className="mt-12 pt-10 border-t border-slate-200/80">
           <p className="ds-label mb-5">Education &amp; Leadership</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {EDUCATION.map((item) => (
               <Reveal key={item.id} className="h-full">
-                <article className="ds-card h-full p-5 sm:p-6 hover:border-[#DDCCFF] transition-colors">
-                  <div className="flex items-start gap-4">
+                <article className="ds-card-flush card-elevate h-full">
+                  <div
+                    className="h-[3px] w-full bg-gradient-to-r from-[#7C4DE8] via-[#915EFF] to-[#38BDF8]"
+                    aria-hidden="true"
+                  />
+                  <div className="p-5 sm:p-6 flex items-start gap-4">
                     <span className="ds-tile w-11 h-11">
                       <FiBookOpen className="w-5 h-5" aria-hidden="true" />
                     </span>
@@ -108,8 +122,12 @@ const Experience = () => {
 
             {LEADERSHIP.map((item) => (
               <Reveal key={item.id} delay={0.04} className="h-full">
-                <article className="ds-card h-full p-5 sm:p-6 hover:border-[#DDCCFF] transition-colors">
-                  <div className="flex items-start gap-4">
+                <article className="ds-card-flush card-elevate h-full">
+                  <div
+                    className="h-[3px] w-full bg-gradient-to-r from-[#7C4DE8] via-[#915EFF] to-[#38BDF8]"
+                    aria-hidden="true"
+                  />
+                  <div className="p-5 sm:p-6 flex items-start gap-4">
                     <span className="ds-tile w-11 h-11">
                       <FiAward className="w-5 h-5" aria-hidden="true" />
                     </span>

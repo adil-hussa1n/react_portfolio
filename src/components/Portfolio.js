@@ -60,30 +60,60 @@ const ProjectPreviewImage = ({ project, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Inspect screenshots of ${project.title}`}
-      className="relative block w-full aspect-[16/10] overflow-hidden rounded-[12px] border border-slate-200/80 bg-white shadow-[0_6px_18px_-12px_rgba(15,23,42,0.12)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C4DE8] focus-visible:ring-inset cursor-pointer"
+      className="relative block w-full aspect-[16/10] overflow-hidden rounded-[12px] border border-slate-200/85 bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.16)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C4DE8] focus-visible:ring-inset cursor-pointer"
     >
       {showFallback ? (
         <ProjectFallback project={project} />
       ) : project.isMobile ? (
-        <div className="absolute inset-0 bg-[#F8FAFC] flex items-center justify-center p-3 sm:p-4">
-          <img
-            src={project.src}
-            alt={`${project.title} mobile application interface`}
-            loading="eager"
-            decoding="sync"
-            onError={() => setHasError(true)}
-            className="h-full w-auto max-w-full object-contain rounded-lg border border-slate-200 bg-white shadow-[0_8px_22px_-10px_rgba(15,23,42,0.16)] transition-transform duration-300 ease-out group-hover:scale-[1.025]"
-          />
+        <div className="absolute inset-0 bg-[#F5F3FF] flex items-center justify-center p-3 sm:p-4">
+          <div className="h-full aspect-[9/19] rounded-[18px] border-[3px] border-[#0F172A]/85 bg-white overflow-hidden shadow-[0_14px_30px_-12px_rgba(15,23,42,0.28)] transition-transform duration-300 ease-out group-hover:scale-[1.03]">
+            <img
+              src={project.src}
+              alt={`${project.title} mobile application interface`}
+              loading="eager"
+              decoding="sync"
+              onError={() => setHasError(true)}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
         </div>
       ) : (
-        <img
-          src={project.src}
-          alt={`${project.title} — ${CATEGORY_LABELS[project.category] || project.category} project by Adil Hussain`}
-          loading="eager"
-          decoding="sync"
-          onError={() => setHasError(true)}
-          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-        />
+        <div className="absolute inset-0 flex flex-col bg-white">
+          {/* Clean Studio Browser Chrome Strip */}
+          <div
+            className="h-5 bg-white/95 border-b border-slate-200/75 px-2.5 flex items-center justify-between shrink-0"
+            aria-hidden="true"
+          >
+            <div className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-rose-400 transition-colors" />
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors" />
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors" />
+            </div>
+            <span className="w-12 h-1.5 rounded-full bg-slate-100" />
+          </div>
+
+          <div className="relative flex-1 overflow-hidden">
+            <img
+              src={project.src}
+              alt={`${project.title} — ${CATEGORY_LABELS[project.category] || project.category} project by Adil Hussain`}
+              loading="eager"
+              decoding="sync"
+              onError={() => setHasError(true)}
+              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Subtle Floating Inspect Cue */}
+      {!showFallback && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-lg bg-[#0F172A]/82 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono font-medium text-white shadow-sm transition-transform duration-200 group-hover:translate-x-[-2px]"
+        >
+          Inspect
+          <FiArrowRight className="w-3 h-3" />
+        </span>
       )}
     </button>
   );
@@ -109,6 +139,11 @@ const Portfolio = () => {
     ? filteredProjects.filter((p) => p.id !== featuredProject.id)
     : filteredProjects;
   const hasUnpairedLast = gridProjects.length % 2 === 1;
+
+  const getCategoryCount = (catId) =>
+    catId === 'all'
+      ? PROJECTS.length
+      : PROJECTS.filter((p) => p.category === catId).length;
 
   const openLightbox = useCallback((projectIndex, imageIndex = 0) => {
     setLightboxIndex(projectIndex);
@@ -191,7 +226,7 @@ const Portfolio = () => {
         className="bg-white border-t border-slate-200/75 py-14 sm:py-20 lg:py-24"
       >
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header & Segmented Filter Row */}
+          {/* Header & Sliding Filter Tabs */}
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
               <p className="ds-pill">Selected Work</p>
@@ -210,10 +245,11 @@ const Portfolio = () => {
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="bg-[#F8FAFC] border border-slate-200/85 p-1 rounded-xl inline-flex flex-wrap gap-1 w-full sm:w-auto self-start md:self-auto"
+              className="bg-[#F8FAFC] border border-slate-200/85 p-1 rounded-xl inline-flex flex-wrap gap-1 w-full sm:w-auto self-start md:self-auto shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]"
             >
               {PROJECT_CATEGORIES.map((cat) => {
                 const active = filter === cat.id;
+                const count = getCategoryCount(cat.id);
                 return (
                   <button
                     key={cat.id}
@@ -222,13 +258,30 @@ const Portfolio = () => {
                     aria-selected={active}
                     id={`portfolio-filter-${cat.id}`}
                     onClick={() => setFilter(cat.id)}
-                    className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-all duration-150 shrink-0 min-h-9 cursor-pointer ${
+                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150 shrink-0 min-h-9 cursor-pointer ${
                       active
-                        ? 'bg-[#7C4DE8] text-white shadow-sm'
-                        : 'text-[#475569] hover:text-[#0F172A] hover:bg-white'
+                        ? 'text-white'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
-                    {cat.name}
+                    {active && (
+                      <motion.span
+                        layoutId="portfolio-active-tab"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-lg bg-gradient-to-b from-[#8658F0] to-[#7442E3] shadow-sm -z-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.name}</span>
+                    <span
+                      className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.2 rounded-md tabular-nums ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-white text-[#64748B] border border-slate-200/80'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
@@ -238,7 +291,7 @@ const Portfolio = () => {
           {/* Featured Card */}
           {featuredProject && (
             <Reveal className="mb-8">
-              <article className="ds-card-flush group grid grid-cols-1 lg:grid-cols-12 transition-all duration-200 hover:border-[#DDCCFF] hover:shadow-[0_20px_48px_-24px_rgba(124,77,232,0.16)]">
+              <article className="ds-card-flush card-elevate group grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 bg-[#FAF9FF] p-5 sm:p-7 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200/80">
                   <ProjectPreviewImage
                     project={featuredProject}
@@ -246,7 +299,7 @@ const Portfolio = () => {
                   />
                 </div>
 
-                <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center gap-2.5">
@@ -258,7 +311,11 @@ const Portfolio = () => {
                           {CATEGORY_LABELS[featuredProject.category]}
                         </span>
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-700">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-700">
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+                          aria-hidden="true"
+                        />
                         Live SaaS
                       </span>
                     </div>
@@ -338,7 +395,7 @@ const Portfolio = () => {
           )}
 
           {/* 2-Column Exhibition Grid (Unpaired Final Item Spans Both Columns) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
             {gridProjects.map((project, idx) => {
               const isLastUnpaired =
                 hasUnpairedLast && idx === gridProjects.length - 1;
@@ -351,7 +408,7 @@ const Portfolio = () => {
                   className={isLastUnpaired ? 'md:col-span-2' : 'h-full'}
                 >
                   <article
-                    className={`ds-card-flush group h-full transition-all duration-200 hover:border-[#DDCCFF] hover:shadow-[0_20px_48px_-24px_rgba(124,77,232,0.16)] ${
+                    className={`ds-card-flush card-elevate group h-full ${
                       isLastUnpaired
                         ? 'grid grid-cols-1 md:grid-cols-12'
                         : 'flex flex-col'
@@ -371,7 +428,7 @@ const Portfolio = () => {
                     </div>
 
                     <div
-                      className={`p-6 sm:p-7 flex-1 flex flex-col justify-between ${
+                      className={`p-5 sm:p-7 flex-1 flex flex-col justify-between ${
                         isLastUnpaired ? 'md:col-span-6' : ''
                       }`}
                     >

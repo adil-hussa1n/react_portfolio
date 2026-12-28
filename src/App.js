@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import AboutPage from './components/AboutPage';
 import NotFound from './components/NotFound';
+import { applyPageSEO, SEO_DEFAULTS } from './utils/seo';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -37,6 +38,10 @@ function ScrollHandler() {
 }
 
 function MainPortfolio() {
+  useEffect(() => {
+    applyPageSEO(SEO_DEFAULTS.home);
+  }, []);
+
   return (
     <>
       <Home />

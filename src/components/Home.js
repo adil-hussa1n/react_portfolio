@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaGithub, FaLinkedinIn, FaTwitter, FaFacebookF } from 'react-icons/fa';
 import {
   FiArrowRight,
@@ -19,10 +19,10 @@ const SOCIAL_ICONS = {
 };
 
 const DOMAIN_HIGHLIGHTS = [
-  { label: 'Multi-Tenant SaaS Systems', icon: FiLayers },
-  { label: 'Full-Stack Web Architecture', icon: FiCode },
-  { label: 'Applied Machine Learning', icon: FiCpu },
-  { label: 'Computer Vision & Data Science', icon: FiEye },
+  { label: 'Multi-Tenant SaaS Systems', icon: FiLayers, slideIndex: 0 },
+  { label: 'Full-Stack Web Architecture', icon: FiCode, slideIndex: 0 },
+  { label: 'Applied Machine Learning', icon: FiCpu, slideIndex: 2 },
+  { label: 'Computer Vision & Data Science', icon: FiEye, slideIndex: 1 },
 ];
 
 const FACT_DOTS = [
@@ -32,12 +32,20 @@ const FACT_DOTS = [
 ];
 
 const Home = () => {
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+
   return (
     <section
       id="home"
       aria-label="Introduction"
       className="relative hero-bg-glow overflow-x-clip pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-16 xl:pt-32 xl:pb-20"
     >
+      {/* Architectural Coordinate Grid Backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-grid-architectural"
+        aria-hidden="true"
+      />
+
       {/* Subtle Ambient Floating Orbs */}
       <div
         className="pointer-events-none absolute -top-24 left-[12%] w-72 h-72 rounded-full bg-[#7C4DE8]/[0.07] blur-3xl animate-orbit-drift"
@@ -98,21 +106,37 @@ const Home = () => {
               </a>
             </div>
 
-            {/* 2x2 Structured Domain Highlight Tiles */}
+            {/* Interactive 2x2 Domain Highlight Tiles (Synced to 3D Stage) */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-[560px]">
-              {DOMAIN_HIGHLIGHTS.map(({ label, icon: Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-xl bg-white/95 border border-slate-200/80 px-3.5 py-2.5 flex items-center gap-2.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] hover:border-[#DDCCFF] transition-colors"
-                >
-                  <span className="w-8 h-8 rounded-full bg-[#F7F3FF] border border-[#EFE7FF] text-[#7C4DE8] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#0F172A] leading-snug">
-                    {label}
-                  </span>
-                </div>
-              ))}
+              {DOMAIN_HIGHLIGHTS.map(({ label, icon: Icon, slideIndex }) => {
+                const isLinked = activeSlideIndex === slideIndex;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setActiveSlideIndex(slideIndex)}
+                    onMouseEnter={() => setActiveSlideIndex(slideIndex)}
+                    className={`rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-left border transition-all duration-200 cursor-pointer ${
+                      isLinked
+                        ? 'bg-[#FAF9FF] border-[#C4A5FF] shadow-[0_10px_24px_-14px_rgba(124,77,232,0.28)]'
+                        : 'bg-white/95 border-slate-200/80 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] hover:border-[#DDCCFF]'
+                    }`}
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        isLinked
+                          ? 'bg-[#7C4DE8] border-[#7C4DE8] text-white'
+                          : 'bg-[#F7F3FF] border-[#EFE7FF] text-[#7C4DE8]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-[13px] font-semibold text-[#0F172A] leading-snug">
+                      {label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Bottom 3-Dot Factual Strip & Social Links */}
@@ -141,7 +165,7 @@ const Home = () => {
                       id={`hero-social-${item.id}`}
                       href={item.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer me"
                       aria-label={`Visit Adil Hussain's ${item.label} profile`}
                       className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors duration-150"
                     >
@@ -153,9 +177,12 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Right Column — Interactive 3D Project Showcase */}
+          {/* Right Column — Synced Interactive 3D Project Showcase */}
           <div className="lg:col-span-6 w-full max-w-[600px] mx-auto lg:max-w-none hero-enter-delay">
-            <HeroVisual />
+            <HeroVisual
+              activeIndex={activeSlideIndex}
+              onSelectSlide={setActiveSlideIndex}
+            />
           </div>
         </div>
       </div>

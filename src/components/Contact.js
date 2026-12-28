@@ -127,9 +127,15 @@ const Contact = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-[#FAF9FF] border-t border-slate-200/75 py-14 sm:py-20 lg:py-24"
+      className="relative bg-[#FAF9FF] border-t border-slate-200/75 py-14 sm:py-20 lg:py-24 overflow-x-clip"
     >
-      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Architectural Grid Backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-60"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-site mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column */}
           <Reveal className="lg:col-span-5">
@@ -166,13 +172,14 @@ const Contact = () => {
               </a>
             </div>
 
-            <dl className="mt-8 border-t border-slate-200/80 divide-y divide-slate-200/80">
+            {/* Elevated Contact Micro-Cards */}
+            <dl className="mt-8 space-y-2.5">
               {emailItems.map((item) => {
                 const isCopied = copiedEmail === item.value;
                 return (
                   <div
                     key={item.value}
-                    className="py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3"
+                    className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="ds-tile w-9 h-9">
@@ -183,7 +190,7 @@ const Contact = () => {
                         <dd className="mt-0.5">
                           <a
                             href={`mailto:${item.value}`}
-                            className="text-[15px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors break-all"
+                            className="text-[14.5px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors break-all"
                           >
                             {item.value}
                           </a>
@@ -197,8 +204,8 @@ const Contact = () => {
                       aria-label={`Copy ${item.label} ${item.value}`}
                       className={`flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors min-h-9 cursor-pointer ${
                         isCopied
-                          ? 'bg-[#F7F3FF] border-[#DDCCFF] text-[#6938D6]'
-                          : 'bg-white border-slate-200 text-[#475569] hover:border-[#7C4DE8]/45 hover:text-[#6938D6]'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                          : 'bg-[#FAF9FF] border-slate-200 text-[#475569] hover:border-[#7C4DE8]/45 hover:text-[#6938D6]'
                       }`}
                     >
                       {isCopied ? (
@@ -217,7 +224,7 @@ const Contact = () => {
                 );
               })}
 
-              <div className="py-4 flex items-center gap-3">
+              <div className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex items-center gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors">
                 <span className="ds-tile w-9 h-9">
                   <FiPhone className="w-4 h-4" aria-hidden="true" />
                 </span>
@@ -226,7 +233,7 @@ const Contact = () => {
                   <dd className="mt-0.5">
                     <a
                       href={`tel:${PROFILE.phone}`}
-                      className="text-[15px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors"
+                      className="text-[14.5px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors"
                     >
                       {PROFILE.phone}
                     </a>
@@ -234,20 +241,20 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="py-4 flex items-center gap-3">
+              <div className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex items-center gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors">
                 <span className="ds-tile w-9 h-9">
                   <FiMapPin className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
                   <dt className="ds-label">Location</dt>
-                  <dd className="text-[15px] font-semibold text-[#0F172A] mt-0.5">
+                  <dd className="text-[14.5px] font-semibold text-[#0F172A] mt-0.5">
                     {PROFILE.location}
                   </dd>
                 </div>
               </div>
             </dl>
 
-            <div className="mt-5 flex items-center gap-1 -ml-2">
+            <div className="mt-6 flex items-center gap-1.5">
               {SOCIAL_LINKS.map((item) => {
                 const Icon = SOCIAL_ICONS[item.id];
                 return (
@@ -256,191 +263,197 @@ const Contact = () => {
                     id={`contact-social-${item.id}`}
                     href={item.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     aria-label={`Connect with Adil Hussain on ${item.label}`}
-                    className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors"
+                    className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:border-[#DDCCFF] hover:bg-[#F7F3FF] transition-colors"
                   >
-                    <Icon className="w-[17px] h-[17px]" aria-hidden="true" />
+                    <Icon className="w-[16px] h-[16px]" aria-hidden="true" />
                   </a>
                 );
               })}
             </div>
           </Reveal>
 
-          {/* Right Column — Form Card */}
+          {/* Right Column — Elevated Form Card with Accent Edge */}
           <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="rounded-2xl bg-white border border-slate-200/85 p-6 sm:p-9 shadow-[0_14px_40px_-24px_rgba(124,77,232,0.14)]">
-              <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-[#0F172A]">
-                Send a message
-              </h3>
-              <p className="text-[14.5px] text-[#64748B] mt-1 mb-7">
-                Fill out the form below and I will respond as soon as possible.
-              </p>
+            <div className="rounded-2xl bg-white border border-slate-200/85 overflow-hidden shadow-[0_24px_64px_-28px_rgba(124,77,232,0.18)]">
+              <div
+                className="h-[3px] w-full bg-gradient-to-r from-[#7C4DE8] via-[#915EFF] to-[#38BDF8]"
+                aria-hidden="true"
+              />
+              <div className="p-5 sm:p-9">
+                <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-[#0F172A]">
+                  Send a message
+                </h3>
+                <p className="text-[14.5px] text-[#64748B] mt-1 mb-7">
+                  Fill out the form below and I will respond as soon as possible.
+                </p>
 
-              <form
-                ref={formRef}
-                onSubmit={sendEmail}
-                noValidate
-                className="space-y-5"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="contact-fullname-input"
-                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      id="contact-fullname-input"
-                      type="text"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      className={inputClasses('fullName')}
-                      placeholder="Your full name"
-                      autoComplete="name"
-                    />
-                    {errors.fullName && (
-                      <p className="mt-1.5 text-xs font-medium text-rose-600">
-                        {errors.fullName}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-phone-input"
-                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
-                    >
-                      Phone Number
-                    </label>
-                    <input
-                      id="contact-phone-input"
-                      type="tel"
-                      name="phoneNumber"
-                      value={formData.phoneNumber}
-                      onChange={handleChange}
-                      className={inputClasses('phoneNumber')}
-                      placeholder="+8801711223344"
-                      autoComplete="tel"
-                    />
-                    {errors.phoneNumber && (
-                      <p className="mt-1.5 text-xs font-medium text-rose-600">
-                        {errors.phoneNumber}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-email-input"
-                    className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email-input"
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={inputClasses('email')}
-                    placeholder="you@example.com"
-                    autoComplete="email"
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 text-xs font-medium text-rose-600">
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message-input"
-                    className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message-input"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows="5"
-                    className={`${inputClasses('message')} resize-y`}
-                    placeholder="Write your message here..."
-                  />
-                  {errors.message && (
-                    <p className="mt-1.5 text-xs font-medium text-rose-600">
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  id="contact-submit-btn"
-                  disabled={isSending}
-                  aria-label="Send message"
-                  className="ds-btn-primary w-full min-h-12 px-6 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                <form
+                  ref={formRef}
+                  onSubmit={sendEmail}
+                  noValidate
+                  className="space-y-5"
                 >
-                  {isSending ? (
-                    <>
-                      <svg
-                        className="animate-spin h-4 w-4 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-fullname-input"
+                        className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
                       >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <FiSend className="w-4 h-4" aria-hidden="true" />
-                      Send Message
-                    </>
+                        Full Name
+                      </label>
+                      <input
+                        id="contact-fullname-input"
+                        type="text"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                        className={inputClasses('fullName')}
+                        placeholder="Your full name"
+                        autoComplete="name"
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-phone-input"
+                        className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                      >
+                        Phone Number
+                      </label>
+                      <input
+                        id="contact-phone-input"
+                        type="tel"
+                        name="phoneNumber"
+                        value={formData.phoneNumber}
+                        onChange={handleChange}
+                        className={inputClasses('phoneNumber')}
+                        placeholder="+8801711223344"
+                        autoComplete="tel"
+                      />
+                      {errors.phoneNumber && (
+                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                          {errors.phoneNumber}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email-input"
+                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email-input"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={inputClasses('email')}
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message-input"
+                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message-input"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      rows="5"
+                      className={`${inputClasses('message')} resize-y`}
+                      placeholder="Write your message here..."
+                    />
+                    {errors.message && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    id="contact-submit-btn"
+                    disabled={isSending}
+                    aria-label="Send message"
+                    className="ds-btn-primary w-full min-h-12 px-6 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {isSending ? (
+                      <>
+                        <svg
+                          className="animate-spin h-4 w-4 text-white"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          />
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                          />
+                        </svg>
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <FiSend className="w-4 h-4" aria-hidden="true" />
+                        Send Message
+                      </>
+                    )}
+                  </button>
+
+                  {isSent && (
+                    <div
+                      role="status"
+                      className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-sm font-medium flex items-center gap-2"
+                    >
+                      <FiCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>
+                        Message sent successfully. I will get back to you soon.
+                      </span>
+                    </div>
                   )}
-                </button>
 
-                {isSent && (
-                  <div
-                    role="status"
-                    className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-sm font-medium flex items-center gap-2"
-                  >
-                    <FiCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>
-                      Message sent successfully. I will get back to you soon.
-                    </span>
-                  </div>
-                )}
-
-                {sendError && (
-                  <div
-                    role="alert"
-                    className="p-3.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-700 text-sm font-medium"
-                  >
-                    {sendError}
-                  </div>
-                )}
-              </form>
+                  {sendError && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-700 text-sm font-medium"
+                    >
+                      {sendError}
+                    </div>
+                  )}
+                </form>
+              </div>
             </div>
           </Reveal>
         </div>

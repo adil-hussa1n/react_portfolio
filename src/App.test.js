@@ -244,4 +244,43 @@ describe('Portfolio App', () => {
       jest.useRealTimers();
     }
   });
+
+  test('syncs dynamic SEO metadata, canonical URLs, and robots directives per route', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/about']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(document.title).toBe('About Adil Hussain — Software Engineer');
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://www.adilhussa1n.online/about'
+    );
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      expect.stringContaining('index, follow')
+    );
+    unmount();
+
+    const { unmount: unmount404 } = render(
+      <MemoryRouter initialEntries={['/does-not-exist']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(document.title).toBe('404 — Page Not Found | Adil Hussain');
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow'
+    );
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    unmount404();
+
+    expect(document.title).toBe('Adil Hussain — Software Engineer');
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://www.adilhussa1n.online/'
+    );
+  });
 });

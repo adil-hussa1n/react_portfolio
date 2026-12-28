@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { FiDownload, FiMenu, FiX } from 'react-icons/fi';
+import BrandMark3D from './BrandMark3D';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
@@ -18,6 +19,13 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,10 +84,11 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 w-full border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${scrolled || isOpen
-        ? 'border-slate-200/90 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]'
-        : 'border-slate-200/60'
-        }`}
+      className={`fixed top-0 inset-x-0 z-50 w-full border-b transition-all duration-200 ${
+        scrolled || isOpen
+          ? 'bg-white/90 backdrop-blur-xl border-slate-200/90 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.12)]'
+          : 'bg-white/95 backdrop-blur-md border-slate-200/60'
+      }`}
     >
       <nav
         aria-label="Primary navigation"
@@ -92,16 +101,14 @@ const Navbar = () => {
           aria-label="Adil Hussain — Return to top"
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#7C4DE8] group-hover:bg-[#6938D6] text-white font-display font-extrabold text-[13px] tracking-tight inline-flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(124,77,232,0.45)] transition-colors">
-            AH
-          </span>
+          <BrandMark3D />
           <span className="font-display font-bold text-[15.5px] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#6938D6] transition-colors">
             {PROFILE.name}
           </span>
         </a>
 
-        {/* Generously Spaced Desktop Links */}
-        <div className="hidden md:flex items-center md:gap-5 lg:gap-7 min-w-0">
+        {/* Desktop Links with Sliding Lavender Pill */}
+        <div className="hidden md:flex items-center md:gap-1.5 lg:gap-2 min-w-0">
           {NAV_ITEMS.map((item) => {
             const active = isNavItemActive(item.id);
             return (
@@ -111,19 +118,21 @@ const Navbar = () => {
                 href={getHref(item.id)}
                 aria-current={active ? 'location' : undefined}
                 onClick={() => isHome && setActiveSection(item.id)}
-                className={`relative py-2 text-[14px] whitespace-nowrap shrink-0 transition-colors duration-150 ${active
-                  ? 'text-[#7C4DE8] font-semibold'
-                  : 'text-[#475569] font-medium hover:text-[#0F172A]'
-                  }`}
+                className={`relative px-3 lg:px-3.5 py-1.5 text-[14px] rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  active
+                    ? 'text-[#6938D6] font-semibold'
+                    : 'text-[#475569] font-medium hover:text-[#0F172A]'
+                }`}
               >
-                {item.label}
                 {active && (
                   <motion.span
-                    layoutId="nav-active-underline"
+                    layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#7C4DE8] rounded-full"
+                    className="absolute inset-0 rounded-lg bg-[#F7F3FF] border border-[#EFE7FF] -z-10"
+                    aria-hidden="true"
                   />
                 )}
+                {item.label}
               </a>
             );
           })}
@@ -164,6 +173,13 @@ const Navbar = () => {
         </button>
       </nav>
 
+      {/* Scroll Reading Progress Hairline */}
+      <motion.div
+        style={{ scaleX }}
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#7C4DE8] via-[#915EFF] to-[#38BDF8] pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* Mobile Dropdown */}
       <AnimatePresence>
         {isOpen && (
@@ -188,10 +204,11 @@ const Navbar = () => {
                       if (isHome) setActiveSection(item.id);
                       setIsOpen(false);
                     }}
-                    className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[15px] font-medium transition-colors ${active
-                      ? 'bg-[#F7F3FF] text-[#6938D6] border border-[#EFE7FF] font-semibold'
-                      : 'text-[#475569] hover:bg-slate-50 hover:text-[#0F172A]'
-                      }`}
+                    className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[15px] font-medium transition-colors ${
+                      active
+                        ? 'bg-[#F7F3FF] text-[#6938D6] border border-[#EFE7FF] font-semibold'
+                        : 'text-[#475569] hover:bg-slate-50 hover:text-[#0F172A]'
+                    }`}
                   >
                     {item.label}
                   </a>

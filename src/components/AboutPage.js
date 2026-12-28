@@ -11,6 +11,7 @@ import {
   FiMail,
 } from 'react-icons/fi';
 import Reveal from './Reveal';
+import { applyPageSEO, SEO_DEFAULTS } from '../utils/seo';
 import {
   PROFILE,
   SOCIAL_LINKS,
@@ -29,26 +30,9 @@ const SOCIAL_ICONS = {
 
 const AboutPage = () => {
   useEffect(() => {
-    document.title = 'About Adil Hussain (Adil) | Software Engineer';
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Learn about Adil Hussain (Adil), Software Engineer at Darun Tech Private Limited and CSE graduate from Leading University, Sylhet. Specializing in full-stack architecture, with independent expertise in machine learning, artificial intelligence, and data science.'
-      );
-    }
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', 'https://www.adilhussa1n.online/about');
-    }
-
+    applyPageSEO(SEO_DEFAULTS.about);
     return () => {
-      document.title = 'Adil Hussain (Adil) | Software Engineer';
-      if (canonical) {
-        canonical.setAttribute('href', 'https://www.adilhussa1n.online/');
-      }
+      applyPageSEO(SEO_DEFAULTS.home);
     };
   }, []);
 
@@ -135,7 +119,7 @@ const AboutPage = () => {
                       key={item.id}
                       href={item.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer me"
                       aria-label={`Adil Hussain ${item.label} profile`}
                       className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors"
                     >

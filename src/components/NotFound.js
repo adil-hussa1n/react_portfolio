@@ -1,22 +1,13 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiUser } from 'react-icons/fi';
+import { applyPageSEO, SEO_DEFAULTS } from '../utils/seo';
 
 const NotFound = () => {
   useEffect(() => {
-    document.title = '404 - Page Not Found | Adil Hussain';
-
-    const metaRobots = document.querySelector('meta[name="robots"]');
-    const prevRobots = metaRobots ? metaRobots.getAttribute('content') : null;
-    if (metaRobots) {
-      metaRobots.setAttribute('content', 'noindex, nofollow');
-    }
-
+    applyPageSEO(SEO_DEFAULTS.notFound);
     return () => {
-      document.title = 'Adil Hussain (Adil) | Software Engineer';
-      if (metaRobots && prevRobots) {
-        metaRobots.setAttribute('content', prevRobots);
-      }
+      applyPageSEO(SEO_DEFAULTS.home);
     };
   }, []);
 
