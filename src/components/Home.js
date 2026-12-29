@@ -4,9 +4,10 @@ import {
   FiArrowRight,
   FiCode,
   FiCpu,
-  FiDownload,
   FiEye,
+  FiFileText,
   FiLayers,
+  FiSearch,
 } from 'react-icons/fi';
 import HeroVisual from './HeroVisual';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolioData';
@@ -26,33 +27,33 @@ const DOMAIN_HIGHLIGHTS = [
 ];
 
 const FACT_DOTS = [
-  { label: 'Production SaaS & Web', dot: 'bg-emerald-500' },
-  { label: 'Independent AI & ML', dot: 'bg-sky-500' },
-  { label: PROFILE.location, dot: 'bg-[#7C4DE8]' },
+  { label: 'Production SaaS & Web', dot: 'bg-emerald-400' },
+  { label: 'Independent AI & ML', dot: 'bg-sky-400' },
+  { label: PROFILE.location, dot: 'bg-[#818CF8]' },
 ];
 
-const Home = () => {
+const Home = ({ onOpenCommand }) => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   return (
     <section
       id="home"
       aria-label="Introduction"
-      className="relative hero-bg-glow overflow-x-clip pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-16 xl:pt-32 xl:pb-20"
+      className="relative hero-spotlight overflow-x-clip pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-20 xl:pt-36 xl:pb-24"
     >
-      {/* Architectural Coordinate Grid Backdrop */}
+      {/* Architectural Grid Backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 bg-grid-architectural"
+        className="pointer-events-none absolute inset-0 bg-grid-obsidian"
         aria-hidden="true"
       />
 
-      {/* Subtle Ambient Floating Orbs */}
+      {/* Ambient Floating Spotlights */}
       <div
-        className="pointer-events-none absolute -top-24 left-[12%] w-72 h-72 rounded-full bg-[#7C4DE8]/[0.07] blur-3xl animate-orbit-drift"
+        className="pointer-events-none absolute -top-24 left-[14%] w-80 h-80 rounded-full bg-[#6366F1]/[0.14] blur-3xl animate-orbit-drift"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-0 right-[8%] w-64 h-64 rounded-full bg-sky-400/[0.06] blur-3xl animate-orbit-drift"
+        className="pointer-events-none absolute bottom-0 right-[10%] w-72 h-72 rounded-full bg-emerald-500/[0.06] blur-3xl animate-orbit-drift"
         style={{ animationDelay: '-6s' }}
         aria-hidden="true"
       />
@@ -62,25 +63,29 @@ const Home = () => {
           {/* Left Column */}
           <div className="lg:col-span-6 hero-enter min-w-0 text-left">
             <p className="ds-pill">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                aria-hidden="true"
+              />
               Full-Stack Engineering &amp; Applied AI
             </p>
 
-            <h1 className="mt-3.5 font-display hero-title font-extrabold text-[#0F172A]">
-              <span className="block text-[14.5px] sm:text-[15.5px] font-sans font-semibold tracking-[-0.005em] text-[#475569] mb-1.5">
+            <h1 className="mt-4 font-display hero-title font-bold text-[#F4F5F7]">
+              <span className="block text-[14.5px] sm:text-[15.5px] font-sans font-medium tracking-[-0.005em] text-[#A1A6B4] mb-2">
                 Hi, I&apos;m {PROFILE.name}
               </span>
               Building scalable{' '}
-              <span className="text-[#7C3AED]">web &amp; AI systems.</span>
+              <span className="text-[#818CF8]">web &amp; AI systems.</span>
             </h1>
 
-            <p className="mt-3.5 text-[15px] sm:text-[16.5px] leading-[1.68] text-[#475569] max-w-[52ch]">
+            <p className="mt-4 text-[15px] sm:text-[16.5px] leading-[1.7] text-[#A1A6B4] max-w-[52ch]">
               Software engineer focused on production multi-tenant SaaS
               platforms and modern web applications, alongside independent work
               in machine learning and computer vision.
             </p>
 
-            {/* Primary & Secondary Actions */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            {/* Primary, Secondary & Quick Command Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#portfolio"
                 id="hero-work-btn"
@@ -97,17 +102,30 @@ const Home = () => {
               <a
                 href={PROFILE.resumeUrl}
                 id="hero-resume-btn"
-                download={PROFILE.resumeDownloadName}
-                aria-label="Download Adil Hussain's resume PDF"
-                className="ds-btn-outline min-h-11 px-5 sm:px-6 text-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Adil Hussain's resume PDF"
+                className="ds-btn-outline min-h-11 px-5 text-sm"
               >
-                <FiDownload className="w-4 h-4" aria-hidden="true" />
-                Download Resume
+                <FiFileText className="w-4 h-4" aria-hidden="true" />
+                View Resume
               </a>
+
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                aria-label="Quick jump with command palette"
+                className="hidden sm:inline-flex items-center gap-1.5 min-h-11 px-3 rounded-xl font-mono text-[11.5px] text-[#A1A6B4] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+              >
+                <FiSearch className="w-3.5 h-3.5" aria-hidden="true" />
+                <kbd className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.10] text-[#D4D8E3] text-[10.5px]">
+                  ⌘K
+                </kbd>
+              </button>
             </div>
 
-            {/* Interactive 2x2 Domain Highlight Tiles (Synced to 3D Stage) */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-[560px]">
+            {/* Interactive 2x2 Obsidian Domain Pillar Tiles */}
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-[560px]">
               {DOMAIN_HIGHLIGHTS.map(({ label, icon: Icon, slideIndex }) => {
                 const isLinked = activeSlideIndex === slideIndex;
                 return (
@@ -116,22 +134,26 @@ const Home = () => {
                     type="button"
                     onClick={() => setActiveSlideIndex(slideIndex)}
                     onMouseEnter={() => setActiveSlideIndex(slideIndex)}
-                    className={`rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-left border transition-all duration-200 cursor-pointer ${
+                    className={`rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-left border transition-all duration-200 cursor-pointer ${
                       isLinked
-                        ? 'bg-[#FAF9FF] border-[#C4A5FF] shadow-[0_10px_24px_-14px_rgba(124,77,232,0.28)]'
-                        : 'bg-white/95 border-slate-200/80 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] hover:border-[#DDCCFF]'
+                        ? 'bg-[#12141A] border-[#818CF8]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_-12px_rgba(129,140,248,0.55)]'
+                        : 'bg-[#0C0D11] border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-white/[0.18]'
                     }`}
                   >
                     <span
-                      className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                         isLinked
-                          ? 'bg-[#7C4DE8] border-[#7C4DE8] text-white'
-                          : 'bg-[#F7F3FF] border-[#EFE7FF] text-[#7C4DE8]'
+                          ? 'bg-[#818CF8]/15 border-[#818CF8]/40 text-[#A5B4FC]'
+                          : 'bg-white/[0.04] border-white/[0.08] text-[#A1A6B4]'
                       }`}
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <span className="text-[13px] font-semibold text-[#0F172A] leading-snug">
+                    <span
+                      className={`text-[13px] font-medium leading-snug transition-colors ${
+                        isLinked ? 'text-white' : 'text-[#D4D8E3]'
+                      }`}
+                    >
                       {label}
                     </span>
                   </button>
@@ -139,13 +161,13 @@ const Home = () => {
               })}
             </div>
 
-            {/* Bottom 3-Dot Factual Strip & Social Links */}
-            <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 max-w-[560px]">
+            {/* Bottom Factual Strip & Social Icon Tiles */}
+            <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 max-w-[560px]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 {FACT_DOTS.map((fact) => (
                   <span
                     key={fact.label}
-                    className="inline-flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-medium text-[#334155]"
+                    className="inline-flex items-center gap-2 text-[12px] font-mono text-[#A1A6B4]"
                   >
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${fact.dot} shrink-0`}
@@ -156,7 +178,7 @@ const Home = () => {
                 ))}
               </div>
 
-              <div className="flex items-center gap-0.5 -ml-2 sm:ml-0">
+              <div className="flex items-center gap-1">
                 {SOCIAL_LINKS.map((item) => {
                   const Icon = SOCIAL_ICONS[item.id];
                   return (
@@ -167,7 +189,7 @@ const Home = () => {
                       target="_blank"
                       rel="noopener noreferrer me"
                       aria-label={`Visit Adil Hussain's ${item.label} profile`}
-                      className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors duration-150"
+                      className="w-9 h-9 rounded-lg border border-transparent hover:border-white/[0.12] hover:bg-white/[0.06] inline-flex items-center justify-center text-[#A1A6B4] hover:text-white transition-colors duration-150"
                     >
                       <Icon className="w-[15px] h-[15px]" aria-hidden="true" />
                     </a>

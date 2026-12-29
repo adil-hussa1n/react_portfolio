@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
+import CommandPalette from './components/CommandPalette';
 import Preloader from './components/Preloader';
 import Home from './components/Home';
 import About from './components/About';
@@ -37,14 +38,14 @@ function ScrollHandler() {
   return null;
 }
 
-function MainPortfolio() {
+function MainPortfolio({ onOpenCommand }) {
   useEffect(() => {
     applyPageSEO(SEO_DEFAULTS.home);
   }, []);
 
   return (
     <>
-      <Home />
+      <Home onOpenCommand={onOpenCommand} />
       <About />
       <Experience />
       <Skills />
@@ -55,38 +56,60 @@ function MainPortfolio() {
 }
 
 function App() {
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [showPreloader, setShowPreloader] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  useEffect(() => {
+    const handleGlobalShortcut = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalShortcut);
+    return () => window.removeEventListener('keydown', handleGlobalShortcut);
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] antialiased flex flex-col selection:bg-[#EFE7FF] selection:text-[#552BB0]">
+    <div className="min-h-screen bg-[#060608] text-[#F4F5F7] antialiased flex flex-col selection:bg-[#818CF8]/25 selection:text-white">
       <AnimatePresence>
         {showPreloader && (
           <Preloader onComplete={() => setShowPreloader(false)} />
         )}
       </AnimatePresence>
 
+      <CommandPalette
+        isOpen={isCommandOpen}
+        onClose={() => setIsCommandOpen(false)}
+      />
+
       <ScrollHandler />
 
       <a
         href="#main-content"
         id="skip-to-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#7C4DE8] focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none font-medium text-sm transition-all"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#F4F5F7] focus:text-[#060608] focus:rounded-xl focus:shadow-lg focus:outline-none font-semibold text-sm transition-all"
       >
         Skip to main content
       </a>
 
-      <Navbar />
+      <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
 
-      <main id="main-content" className="flex-1 bg-white">
+      <main id="main-content" className="flex-1 bg-[#060608]">
         <Routes>
-          <Route path="/" element={<MainPortfolio />} />
+          <Route
+            path="/"
+            element={
+              <MainPortfolio onOpenCommand={() => setIsCommandOpen(true)} />
+            }
+          />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

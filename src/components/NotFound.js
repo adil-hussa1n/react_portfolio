@@ -12,13 +12,13 @@ const NotFound = () => {
   }, []);
 
   return (
-    <section className="min-h-[75vh] hero-bg-glow flex items-center justify-center px-5 sm:px-6 pt-28 pb-20">
+    <section className="min-h-[75vh] hero-spotlight flex items-center justify-center px-5 sm:px-6 pt-28 pb-20">
       <div className="ds-card max-w-md w-full text-center sm:p-10">
         <span className="ds-pill">Error 404</span>
-        <h1 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F172A]">
-          Page <span className="text-[#7C3AED]">not found</span>
+        <h1 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F5F7]">
+          Page <span className="text-[#818CF8]">not found</span>
         </h1>
-        <p className="mt-3 text-[15px] leading-[1.68] text-[#475569]">
+        <p className="mt-3 text-[15px] leading-[1.68] text-[#A1A6B4]">
           The page you are looking for does not exist, has been removed, or has
           moved to a different address.
         </p>

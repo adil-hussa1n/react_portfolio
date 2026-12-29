@@ -42,10 +42,10 @@ const STACK_CHIPS = [
 ];
 
 const SIGNAL_BARS = [
-  { color: 'bg-[#915EFF]', delay: '0s', height: 'h-3' },
+  { color: 'bg-[#818CF8]', delay: '0s', height: 'h-3' },
   { color: 'bg-sky-400', delay: '0.2s', height: 'h-4' },
   { color: 'bg-emerald-400', delay: '0.4s', height: 'h-2.5' },
-  { color: 'bg-[#A87BFF]', delay: '0.6s', height: 'h-3.5' },
+  { color: 'bg-[#A5B4FC]', delay: '0.6s', height: 'h-3.5' },
 ];
 
 const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
@@ -117,13 +117,13 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
 
   return (
     <div
-      className="rounded-[22px] bg-white border border-slate-200/90 p-2.5 sm:p-3.5 shadow-[0_28px_70px_-28px_rgba(124,77,232,0.24)]"
+      className="rounded-[22px] bg-[#0C0D11] border border-white/[0.10] p-2.5 sm:p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_80px_-28px_rgba(0,0,0,0.95)]"
       onPointerEnter={() => setIsPaused(true)}
       onPointerLeave={handlePointerLeave}
     >
       {/* Top Frame Chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-2.5 sm:pb-3">
-        <span className="text-[12px] sm:text-[12.5px] font-display font-bold text-[#0F172A]">
+        <span className="text-[12px] sm:text-[12.5px] font-display font-semibold text-[#F4F5F7]">
           Featured Work &middot; Live Preview
         </span>
 
@@ -141,10 +141,10 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActive(idx)}
-                className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-all duration-150 cursor-pointer ${
+                className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-medium transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-b from-[#8658F0] to-[#7442E3] text-white shadow-sm'
-                    : 'bg-[#F7F3FF] text-[#6938D6] border border-[#EFE7FF] hover:bg-[#EFE7FF]'
+                    ? 'bg-[#F4F5F7] text-[#060608] shadow-sm'
+                    : 'bg-white/[0.04] text-[#A1A6B4] border border-white/[0.08] hover:text-white hover:bg-white/[0.09]'
                 }`}
               >
                 {slide.label}
@@ -166,57 +166,57 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
               ? undefined
               : { rotateX, rotateY, transformStyle: 'preserve-3d' }
           }
-          className="rounded-[16px] overflow-hidden bg-[#0D0B21] border border-[#7C4DE8]/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] flex flex-col will-change-transform"
+          className="rounded-[16px] overflow-hidden bg-[#07080C] border border-white/[0.09] flex flex-col will-change-transform"
         >
-          {/* Upper Stage — Screenshot Never Overlapped by HUD */}
+          {/* Upper Stage — Screenshot Never Overlapped */}
           <div className="relative p-3 sm:p-4 lg:p-5 flex items-center justify-center overflow-hidden">
-            {/* Radial Studio Glow */}
+            {/* Radial Indigo Studio Glow */}
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 backgroundImage:
-                  'radial-gradient(ellipse 68% 60% at 52% 42%, rgba(124,77,232,0.34) 0%, rgba(56,189,248,0.12) 48%, rgba(13,11,33,0) 78%)',
+                  'radial-gradient(ellipse 68% 60% at 52% 42%, rgba(99,102,241,0.22) 0%, rgba(255,255,255,0.03) 48%, rgba(7,8,12,0) 78%)',
               }}
               aria-hidden="true"
             />
 
-            {/* Live Cursor-Tracking Specular Glass Sheen */}
+            {/* Cursor-Tracking Specular Glass Sheen */}
             <div
               className="pointer-events-none absolute inset-0 transition-[background] duration-150"
               style={{
-                background: `radial-gradient(320px circle at ${sheenPos.x}% ${sheenPos.y}%, rgba(168,123,255,0.18), transparent 65%)`,
+                background: `radial-gradient(300px circle at ${sheenPos.x}% ${sheenPos.y}%, rgba(255,255,255,0.10), transparent 65%)`,
               }}
               aria-hidden="true"
             />
 
             {/* Subtle Architectural Grid */}
             <div
-              className="pointer-events-none absolute inset-0 opacity-20 bg-[linear-gradient(to_right,rgba(196,165,255,0.22)_1px,transparent_1px),linear-gradient(to_bottom,rgba(196,165,255,0.22)_1px,transparent_1px)] [background-size:28px_28px]"
+              className="pointer-events-none absolute inset-0 opacity-30 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px]"
               aria-hidden="true"
             />
 
             {/* Subtle 3D Glass Depth Frame Behind Active Window */}
             <div
-              className="pointer-events-none absolute inset-x-7 top-3 bottom-5 rounded-xl border border-white/10 bg-white/[0.04] -rotate-2"
+              className="pointer-events-none absolute inset-x-7 top-3 bottom-5 rounded-xl border border-white/[0.08] bg-white/[0.03] -rotate-2"
               aria-hidden="true"
             />
 
-            {/* Front Floating Glass Browser Window */}
+            {/* Front Floating Browser Window */}
             <motion.div
               key={activeSlide.id}
               initial={false}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="animate-float-slow relative z-10 w-full rounded-xl overflow-hidden border border-white/20 bg-[#120F2D] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.7)]"
+              className="animate-float-slow relative z-10 w-full rounded-xl overflow-hidden border border-white/[0.16] bg-[#12141A] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.85)]"
             >
               {/* Mini Browser Chrome Bar */}
-              <div className="px-3 py-2 bg-[#1A163A] border-b border-white/10 flex items-center justify-between gap-2">
+              <div className="px-3 py-2 bg-[#161922] border-b border-white/[0.08] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                   <span className="w-2 h-2 rounded-full bg-rose-400/80" />
                   <span className="w-2 h-2 rounded-full bg-amber-400/80" />
                   <span className="w-2 h-2 rounded-full bg-emerald-400/85" />
                 </div>
-                <span className="font-mono text-[9.5px] sm:text-[10px] text-slate-300/90 truncate">
+                <span className="font-mono text-[9.5px] sm:text-[10px] text-[#A1A6B4] truncate">
                   {activeSlide.domain}
                 </span>
                 <span
@@ -226,7 +226,7 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
               </div>
 
               {/* Project Screenshot */}
-              <div className="aspect-[16/9] w-full bg-[#0E0C24] overflow-hidden">
+              <div className="aspect-[16/9] w-full bg-[#090A0F] overflow-hidden">
                 <img
                   src={activeSlide.primary.src}
                   alt={`${activeSlide.primary.title} live preview screenshot`}
@@ -239,18 +239,18 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
           </div>
 
           {/* Animated Auto-Play Progress Rail */}
-          <div className="h-[2px] w-full bg-white/10 overflow-hidden" aria-hidden="true">
+          <div className="h-[2px] w-full bg-white/[0.07] overflow-hidden" aria-hidden="true">
             {!prefersReducedMotion && (
               <div
                 key={activeSlide.id}
-                className="h-full w-full bg-gradient-to-r from-[#7C4DE8] via-[#A87BFF] to-[#38BDF8] animate-progress-sweep"
+                className="h-full w-full bg-gradient-to-r from-[#6366F1] via-[#818CF8] to-[#F4F5F7] animate-progress-sweep"
                 style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
               />
             )}
           </div>
 
-          {/* Integrated Bottom HUD Footer (Zero Overlap) */}
-          <div className="relative z-10 bg-[#120F2D]/95 px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+          {/* Integrated Bottom HUD Footer */}
+          <div className="relative z-10 bg-[#0A0B0F] px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className="hidden sm:flex items-end gap-0.5 h-4 shrink-0"
@@ -265,10 +265,10 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
                 ))}
               </div>
               <div className="min-w-0">
-                <p className="text-[11.5px] sm:text-[12px] font-semibold text-white leading-tight truncate">
+                <p className="text-[11.5px] sm:text-[12px] font-semibold text-[#F4F5F7] leading-tight truncate">
                   {activeSlide.title}
                 </p>
-                <p className="font-mono text-[9.5px] text-slate-300 mt-0.5 leading-tight truncate">
+                <p className="font-mono text-[9.5px] text-[#A1A6B4] mt-0.5 leading-tight truncate">
                   {activeSlide.stack}
                 </p>
               </div>
@@ -276,7 +276,7 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
 
             <a
               href="#portfolio"
-              className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DE8] hover:bg-[#6938D6] px-2.5 py-1.5 text-[10.5px] font-mono font-semibold text-white shadow-sm shrink-0 transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#F4F5F7] hover:bg-white px-2.5 py-1.5 text-[10.5px] font-mono font-semibold text-[#060608] shrink-0 transition-colors"
             >
               View all {PROJECTS.length}
               <FiArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -285,15 +285,15 @@ const HeroVisual = ({ activeIndex: controlledIndex, onSelectSlide }) => {
         </motion.div>
       </div>
 
-      {/* Bottom Verified Stack Chip Grid */}
+      {/* Bottom Verified Stack Chips */}
       <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
         {STACK_CHIPS.map((label) => (
           <div
             key={label}
-            className="rounded-full bg-[#FAF9FF] border border-slate-200/80 px-2.5 py-1.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-[11.5px] font-semibold text-[#1E293B] hover:border-[#DDCCFF] hover:bg-[#F7F3FF] transition-colors"
+            className="rounded-full bg-[#12141A] border border-white/[0.08] px-2.5 py-1.5 flex items-center justify-center gap-1.5 text-[11px] sm:text-[11.5px] font-medium text-[#D4D8E3] hover:border-white/[0.18] hover:text-white transition-colors"
           >
             <span
-              className="w-1.5 h-1.5 rounded-full bg-[#7C4DE8] shrink-0"
+              className="w-1.5 h-1.5 rounded-full bg-[#818CF8] shrink-0"
               aria-hidden="true"
             />
             <span className="truncate">{label}</span>

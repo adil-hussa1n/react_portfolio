@@ -7,8 +7,12 @@ import {
   FiArrowUpRight,
   FiChevronLeft,
   FiChevronRight,
+  FiCpu,
+  FiGrid,
   FiImage,
+  FiLayers,
   FiMaximize2,
+  FiSmartphone,
   FiX,
 } from 'react-icons/fi';
 import Reveal from './Reveal';
@@ -18,30 +22,37 @@ import {
   CATEGORY_LABELS,
 } from '../data/portfolioData';
 
+const PROJECT_CATEGORY_ICONS = {
+  all: FiGrid,
+  fullstack: FiLayers,
+  ai: FiCpu,
+  mobile: FiSmartphone,
+};
+
 const ProjectFallback = ({ project }) => (
-  <div className="absolute inset-0 bg-[#FAF9FF] flex flex-col justify-between p-5 text-left">
+  <div className="absolute inset-0 bg-[#12141A] flex flex-col justify-between p-5 text-left">
     <div className="flex items-center justify-between gap-2">
       <span className="ds-badge-indigo">
         {CATEGORY_LABELS[project.category] || project.category}
       </span>
-      <FiImage className="w-4 h-4 text-[#94A3B8] shrink-0" aria-hidden="true" />
+      <FiImage className="w-4 h-4 text-[#6C7282] shrink-0" aria-hidden="true" />
     </div>
 
     <div className="space-y-2.5">
-      <p className="font-display text-base font-bold tracking-[-0.015em] text-[#0F172A] line-clamp-2">
+      <p className="font-display text-base font-semibold tracking-[-0.015em] text-[#F4F5F7] line-clamp-2">
         {project.title}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {project.technologies.slice(0, 3).map((tech) => (
           <span
             key={tech}
-            className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11.5px] font-mono text-[#475569]"
+            className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11.5px] font-mono text-[#A1A6B4]"
           >
             {tech}
           </span>
         ))}
       </div>
-      <p className="text-xs font-mono text-[#64748B]">Preview unavailable</p>
+      <p className="text-xs font-mono text-[#6C7282]">Preview unavailable</p>
     </div>
   </div>
 );
@@ -60,13 +71,13 @@ const ProjectPreviewImage = ({ project, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Inspect screenshots of ${project.title}`}
-      className="relative block w-full aspect-[16/10] overflow-hidden rounded-[12px] border border-slate-200/85 bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.16)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C4DE8] focus-visible:ring-inset cursor-pointer"
+      className="relative block w-full aspect-[16/10] overflow-hidden rounded-[12px] border border-white/[0.10] bg-[#090A0F] shadow-[0_14px_34px_-16px_rgba(0,0,0,0.85)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] focus-visible:ring-inset cursor-pointer"
     >
       {showFallback ? (
         <ProjectFallback project={project} />
       ) : project.isMobile ? (
-        <div className="absolute inset-0 bg-[#F5F3FF] flex items-center justify-center p-3 sm:p-4">
-          <div className="h-full aspect-[9/19] rounded-[18px] border-[3px] border-[#0F172A]/85 bg-white overflow-hidden shadow-[0_14px_30px_-12px_rgba(15,23,42,0.28)] transition-transform duration-300 ease-out group-hover:scale-[1.03]">
+        <div className="absolute inset-0 bg-[#090A0F] flex items-center justify-center p-3 sm:p-4">
+          <div className="h-full aspect-[9/19] rounded-[18px] border-[3px] border-white/20 bg-black overflow-hidden shadow-[0_18px_36px_-12px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-out group-hover:scale-[1.03]">
             <img
               src={project.src}
               alt={`${project.title} mobile application interface`}
@@ -78,18 +89,18 @@ const ProjectPreviewImage = ({ project, onClick }) => {
           </div>
         </div>
       ) : (
-        <div className="absolute inset-0 flex flex-col bg-white">
-          {/* Clean Studio Browser Chrome Strip */}
+        <div className="absolute inset-0 flex flex-col bg-[#090A0F]">
+          {/* Dark Studio Browser Chrome Strip */}
           <div
-            className="h-5 bg-white/95 border-b border-slate-200/75 px-2.5 flex items-center justify-between shrink-0"
+            className="h-5 bg-[#151720] border-b border-white/[0.08] px-2.5 flex items-center justify-between shrink-0"
             aria-hidden="true"
           >
             <div className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-rose-400 transition-colors" />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors" />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-rose-400 transition-colors" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-amber-400 transition-colors" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-emerald-400 transition-colors" />
             </div>
-            <span className="w-12 h-1.5 rounded-full bg-slate-100" />
+            <span className="w-12 h-1.5 rounded-full bg-white/[0.06]" />
           </div>
 
           <div className="relative flex-1 overflow-hidden">
@@ -109,7 +120,7 @@ const ProjectPreviewImage = ({ project, onClick }) => {
       {!showFallback && (
         <span
           aria-hidden="true"
-          className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-lg bg-[#0F172A]/82 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono font-medium text-white shadow-sm transition-transform duration-200 group-hover:translate-x-[-2px]"
+          className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-lg bg-[#060608]/85 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] font-mono font-medium text-[#F4F5F7] shadow-sm transition-transform duration-200 group-hover:-translate-x-0.5"
         >
           Inspect
           <FiArrowRight className="w-3 h-3" />
@@ -223,76 +234,101 @@ const Portfolio = () => {
       <section
         id="portfolio"
         aria-labelledby="portfolio-heading"
-        className="bg-white border-t border-slate-200/75 py-14 sm:py-20 lg:py-24"
+        className="bg-[#060608] border-t border-white/[0.07] py-14 sm:py-20 lg:py-24"
       >
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header & Sliding Filter Tabs */}
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <div>
-              <p className="ds-pill">Selected Work</p>
-              <h2
-                id="portfolio-heading"
-                className="font-display section-title font-extrabold text-[#0F172A] mt-3.5"
-              >
-                Featured <span className="text-[#7C3AED]">Projects</span>
-              </h2>
-              <p className="mt-3.5 text-[16px] sm:text-[17px] text-[#475569] max-w-xl leading-[1.7]">
-                Production SaaS platforms, full-stack web products, mobile
-                applications, and independent machine learning systems.
-              </p>
+          {/* Header & Single-Row Aligned Segmented Filter Tabs */}
+          <Reveal className="mb-10 sm:mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="ds-pill">Selected Work</p>
+                <h2
+                  id="portfolio-heading"
+                  className="font-display section-title font-bold text-[#F4F5F7] mt-4"
+                >
+                  Featured <span className="text-[#818CF8]">Projects</span>
+                </h2>
+                <p className="mt-3.5 text-[16px] sm:text-[17px] text-[#A1A6B4] leading-[1.7]">
+                  Production SaaS platforms, full-stack web products, mobile
+                  applications, and independent machine learning systems.
+                </p>
+              </div>
+
+              <div className="self-start sm:self-end shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#0C0D11] border border-white/[0.08] px-3.5 py-2 font-mono text-[12px] text-[#A1A6B4] tabular-nums">
+                <span className="text-[#F4F5F7] font-medium">
+                  {PROJECTS.length}
+                </span>
+                <span>projects</span>
+                <span className="text-white/20" aria-hidden="true">
+                  &middot;
+                </span>
+                <span className="text-[#F4F5F7] font-medium">
+                  {PROJECT_CATEGORIES.length - 1}
+                </span>
+                <span>tracks</span>
+              </div>
             </div>
 
-            <div
-              role="tablist"
-              aria-label="Filter projects by category"
-              className="bg-[#F8FAFC] border border-slate-200/85 p-1 rounded-xl inline-flex flex-wrap gap-1 w-full sm:w-auto self-start md:self-auto shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]"
-            >
-              {PROJECT_CATEGORIES.map((cat) => {
-                const active = filter === cat.id;
-                const count = getCategoryCount(cat.id);
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    id={`portfolio-filter-${cat.id}`}
-                    onClick={() => setFilter(cat.id)}
-                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150 shrink-0 min-h-9 cursor-pointer ${
-                      active
-                        ? 'text-white'
-                        : 'text-[#475569] hover:text-[#0F172A]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="portfolio-active-tab"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 rounded-lg bg-gradient-to-b from-[#8658F0] to-[#7442E3] shadow-sm -z-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="relative z-10">{cat.name}</span>
-                    <span
-                      className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.2 rounded-md tabular-nums ${
+            <div className="mt-7 sm:mt-8 w-full overflow-x-auto pb-1 -mb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div
+                role="tablist"
+                aria-label="Filter projects by category"
+                className="bg-[#0C0D11] border border-white/[0.09] p-1.5 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_40px_-20px_rgba(0,0,0,0.9)] inline-flex flex-nowrap md:flex md:w-full items-center gap-1 min-w-max md:min-w-0"
+              >
+                {PROJECT_CATEGORIES.map((cat) => {
+                  const active = filter === cat.id;
+                  const count = getCategoryCount(cat.id);
+                  const CatIcon = PROJECT_CATEGORY_ICONS[cat.id] || FiGrid;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      id={`portfolio-filter-${cat.id}`}
+                      onClick={() => setFilter(cat.id)}
+                      className={`relative inline-flex md:flex-auto items-center justify-center gap-2 px-3.5 py-2 min-h-10 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                         active
-                          ? 'bg-white/20 text-white'
-                          : 'bg-white text-[#64748B] border border-slate-200/80'
+                          ? 'text-[#060608] font-semibold'
+                          : 'text-[#A1A6B4] hover:text-white hover:bg-white/[0.04]'
                       }`}
                     >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
+                      {active && (
+                        <motion.span
+                          layoutId="portfolio-active-tab"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 rounded-xl bg-[#F4F5F7] shadow-[0_2px_10px_rgba(0,0,0,0.28)] z-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <CatIcon
+                        className={`relative z-10 w-3.5 h-3.5 shrink-0 ${
+                          active ? 'text-[#060608]/80' : 'text-[#6C7282]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="relative z-10">{cat.name}</span>
+                      <span
+                        className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.5 rounded-md tabular-nums leading-none ${
+                          active
+                            ? 'bg-black/10 text-[#060608]'
+                            : 'bg-white/[0.06] text-[#A1A6B4]'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </Reveal>
 
-          {/* Featured Card */}
+          {/* Featured Editorial Card */}
           {featuredProject && (
-            <Reveal className="mb-8">
+            <Reveal className="mb-7">
               <article className="ds-card-flush card-elevate group grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-7 bg-[#FAF9FF] p-5 sm:p-7 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200/80">
+                <div className="lg:col-span-7 bg-[#090A0F] p-5 sm:p-7 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/[0.07]">
                   <ProjectPreviewImage
                     project={featuredProject}
                     onClick={() => openProjectDetails(featuredProject)}
@@ -303,7 +339,7 @@ const Portfolio = () => {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center gap-2.5">
-                        <span className="font-mono text-[12px] font-medium text-[#64748B] tabular-nums">
+                        <span className="font-mono text-[12px] text-[#6C7282] tabular-nums">
                           01
                         </span>
                         <span className="ds-badge-indigo">
@@ -311,16 +347,16 @@ const Portfolio = () => {
                           {CATEGORY_LABELS[featuredProject.category]}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-700">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-[0.06em] text-emerald-300">
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+                          className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
                           aria-hidden="true"
                         />
                         Live SaaS
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight group-hover:text-[#6938D6] transition-colors">
+                    <h3 className="mt-5 font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] text-[#F4F5F7] leading-tight group-hover:text-white transition-colors">
                       <button
                         type="button"
                         onClick={() => openProjectDetails(featuredProject)}
@@ -329,7 +365,7 @@ const Portfolio = () => {
                         {featuredProject.title}
                       </button>
                     </h3>
-                    <p className="mt-3 text-[15.5px] leading-[1.72] text-[#475569]">
+                    <p className="mt-3 text-[15px] leading-[1.72] text-[#A1A6B4]">
                       {featuredProject.description}
                     </p>
 
@@ -337,7 +373,7 @@ const Portfolio = () => {
                       {featuredProject.technologies.map((tech) => (
                         <li
                           key={tech}
-                          className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200/80 text-[12.5px] font-mono text-[#475569]"
+                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[12px] font-mono text-[#D4D8E3]"
                         >
                           {tech}
                         </li>
@@ -345,7 +381,7 @@ const Portfolio = () => {
                     </ul>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-4">
+                  <div className="mt-8 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-4">
                     <button
                       type="button"
                       id={`portfolio-details-btn-${featuredProject.id}`}
@@ -365,7 +401,7 @@ const Portfolio = () => {
                         href={featuredProject.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#6938D6] hover:text-[#552BB0] hover:underline transition-colors group/link"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-[#A5B4FC] hover:text-white hover:underline transition-colors group/link"
                       >
                         Live Demo
                         <FiArrowUpRight
@@ -382,7 +418,7 @@ const Portfolio = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${featuredProject.title} source code on GitHub`}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors ml-auto"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A6B4] hover:text-white transition-colors ml-auto"
                       >
                         <FaGithub className="w-4 h-4" aria-hidden="true" />
                         Code
@@ -415,7 +451,7 @@ const Portfolio = () => {
                     }`}
                   >
                     <div
-                      className={`bg-[#FAF9FF] p-4 sm:p-5 flex items-center justify-center border-b border-slate-200/80 ${
+                      className={`bg-[#090A0F] p-4 sm:p-5 flex items-center justify-center border-b border-white/[0.07] ${
                         isLastUnpaired
                           ? 'md:col-span-6 md:border-b-0 md:border-r'
                           : ''
@@ -435,14 +471,14 @@ const Portfolio = () => {
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <div className="inline-flex items-center gap-2.5">
-                            <span className="font-mono text-[12px] font-medium text-[#64748B] tabular-nums">
+                            <span className="font-mono text-[12px] text-[#6C7282] tabular-nums">
                               {String(displayIndex).padStart(2, '0')}
                             </span>
                             <span className="ds-badge-indigo">
                               {CATEGORY_LABELS[project.category]}
                             </span>
                           </div>
-                          <span className="font-mono text-[12px] text-[#64748B] tabular-nums">
+                          <span className="font-mono text-[12px] text-[#6C7282] tabular-nums">
                             {project.screenshots.length}{' '}
                             {project.screenshots.length === 1
                               ? 'screen'
@@ -450,7 +486,7 @@ const Portfolio = () => {
                           </span>
                         </div>
 
-                        <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.015em] text-[#0F172A] leading-snug group-hover:text-[#6938D6] transition-colors">
+                        <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.015em] text-[#F4F5F7] leading-snug group-hover:text-white transition-colors">
                           <button
                             type="button"
                             onClick={() => openProjectDetails(project)}
@@ -461,7 +497,7 @@ const Portfolio = () => {
                         </h3>
 
                         <p
-                          className={`mt-2.5 text-[15px] leading-[1.7] text-[#475569] ${
+                          className={`mt-2.5 text-[14.5px] leading-[1.7] text-[#A1A6B4] ${
                             isLastUnpaired ? '' : 'line-clamp-3'
                           }`}
                         >
@@ -474,26 +510,26 @@ const Portfolio = () => {
                             .map((tech) => (
                               <li
                                 key={tech}
-                                className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200/80 text-[12.5px] font-mono text-[#475569]"
+                                className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[12px] font-mono text-[#D4D8E3]"
                               >
                                 {tech}
                               </li>
                             ))}
                           {!isLastUnpaired && project.technologies.length > 5 && (
-                            <li className="px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200/80 text-[12.5px] font-mono text-[#64748B]">
+                            <li className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[12px] font-mono text-[#6C7282]">
                               +{project.technologies.length - 5}
                             </li>
                           )}
                         </ul>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                      <div className="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"
                           id={`portfolio-details-btn-${project.id}`}
                           aria-label={`View full details of ${project.title}`}
                           onClick={() => openProjectDetails(project)}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors group/btn"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4F5F7] hover:text-[#A5B4FC] transition-colors group/btn"
                         >
                           Details
                           <FiArrowRight
@@ -510,7 +546,7 @@ const Portfolio = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open live demo of ${project.title}`}
-                              className="inline-flex items-center gap-1 text-sm font-semibold text-[#6938D6] hover:text-[#552BB0] hover:underline transition-colors group/link"
+                              className="inline-flex items-center gap-1 text-sm font-medium text-[#A5B4FC] hover:text-white hover:underline transition-colors group/link"
                             >
                               Live Demo
                               <FiArrowUpRight
@@ -526,7 +562,7 @@ const Portfolio = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`View ${project.title} source code on GitHub`}
-                              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A6B4] hover:text-white transition-colors"
                             >
                               <FaGithub
                                 className="w-4 h-4"
@@ -546,7 +582,7 @@ const Portfolio = () => {
 
           {filteredProjects.length === 0 && (
             <div className="ds-card text-center py-16">
-              <p className="text-base text-[#64748B]">
+              <p className="text-base text-[#A1A6B4]">
                 No projects found in this category.
               </p>
             </div>
@@ -560,7 +596,7 @@ const Portfolio = () => {
           <AnimatePresence>
             {lightboxIndex !== null && filteredProjects[lightboxIndex] && (
               <div
-                className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#0F172A]/92 backdrop-blur-sm p-4 sm:p-6"
+                className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/92 backdrop-blur-md p-4 sm:p-6"
                 onClick={closeLightbox}
                 role="dialog"
                 aria-modal="true"
@@ -624,14 +660,14 @@ const Portfolio = () => {
                       ] || filteredProjects[lightboxIndex].src
                     }
                     alt={`${filteredProjects[lightboxIndex].title} — screenshot ${lightboxImageIndex + 1}`}
-                    className="max-w-full max-h-[68dvh] sm:max-h-[76vh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none"
+                    className="max-w-full max-h-[68dvh] sm:max-h-[76vh] w-auto h-auto object-contain rounded-xl border border-white/10 shadow-2xl select-none"
                   />
 
                   <div className="mt-4 text-center">
                     <p className="text-base font-medium text-white">
                       {filteredProjects[lightboxIndex].title}
                     </p>
-                    <p className="text-xs font-mono text-white/70 mt-1 tabular-nums">
+                    <p className="text-xs font-mono text-white/60 mt-1 tabular-nums">
                       {lightboxImageIndex + 1} /{' '}
                       {filteredProjects[lightboxIndex].screenshots.length}
                     </p>
@@ -685,7 +721,7 @@ const Portfolio = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.18 }}
-                  className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-sm"
+                  className="fixed inset-0 bg-black/75 backdrop-blur-sm"
                   onClick={closeProjectDetails}
                 />
 
@@ -694,17 +730,17 @@ const Portfolio = () => {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98, y: 8 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="ds-card-flush relative z-10 shadow-2xl max-w-5xl w-full max-h-[90dvh] flex flex-col"
+                  className="ds-card-flush relative z-10 border-white/[0.12] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] max-w-5xl w-full max-h-[90dvh] flex flex-col"
                 >
                   {/* Modal Header */}
-                  <div className="px-5 sm:px-7 py-4 border-b border-slate-200/80 flex items-center justify-between gap-4 flex-shrink-0 bg-white">
+                  <div className="px-5 sm:px-7 py-4 border-b border-white/[0.08] flex items-center justify-between gap-4 flex-shrink-0 bg-[#0A0B0F]">
                     <div className="min-w-0">
-                      <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#6938D6]">
+                      <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#A5B4FC]">
                         {CATEGORY_LABELS[selectedProject.category]}
                       </span>
                       <h3
                         id="modal-project-title"
-                        className="font-display text-lg font-bold tracking-[-0.015em] text-[#0F172A] truncate"
+                        className="font-display text-lg font-semibold tracking-[-0.015em] text-[#F4F5F7] truncate"
                       >
                         {selectedProject.title}
                       </h3>
@@ -715,19 +751,19 @@ const Portfolio = () => {
                       id="modal-close-btn"
                       onClick={closeProjectDetails}
                       aria-label="Close project details"
-                      className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#64748B] hover:text-[#7C4DE8] hover:bg-[#F7F3FF] transition-colors flex-shrink-0"
+                      className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#A1A6B4] hover:text-white hover:bg-white/[0.08] transition-colors flex-shrink-0"
                     >
                       <FiX className="w-5 h-5" />
                     </button>
                   </div>
 
                   {/* Modal Body */}
-                  <div className="p-4 sm:p-7 overflow-y-auto flex-1">
+                  <div className="p-4 sm:p-7 overflow-y-auto flex-1 bg-[#0C0D11]">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
                       <div className="lg:col-span-7 space-y-4">
-                        <div className="rounded-xl border border-slate-200/80 bg-[#FAF9FF] p-3 sm:p-4">
+                        <div className="rounded-xl border border-white/[0.08] bg-[#07080C] p-3 sm:p-4">
                           {modalImageError || !(activeScreenshot || selectedProject.src) ? (
-                            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-slate-200/80 bg-white">
+                            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/[0.08] bg-[#12141A]">
                               <ProjectFallback project={selectedProject} />
                             </div>
                           ) : (
@@ -745,7 +781,7 @@ const Portfolio = () => {
                                 );
                               }}
                               aria-label="Open screenshot in fullscreen viewer"
-                              className="group relative w-full flex items-center justify-center rounded-xl overflow-hidden bg-white border border-slate-200/80 cursor-zoom-in"
+                              className="group relative w-full flex items-center justify-center rounded-xl overflow-hidden bg-[#090A0F] border border-white/[0.08] cursor-zoom-in"
                             >
                               <img
                                 src={activeScreenshot || selectedProject.src}
@@ -753,7 +789,7 @@ const Portfolio = () => {
                                 onError={() => setModalImageError(true)}
                                 className="w-full h-auto max-h-[380px] object-contain"
                               />
-                              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0F172A]/85 text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/80 text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity border border-white/15">
                                 <FiMaximize2 className="w-3.5 h-3.5" />
                                 Expand
                               </span>
@@ -781,8 +817,8 @@ const Portfolio = () => {
                                       aria-label={`Preview screenshot ${idx + 1}`}
                                       className={`flex-shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition-all ${
                                         isSelected
-                                          ? 'border-[#7C4DE8] opacity-100'
-                                          : 'border-slate-200 opacity-65 hover:opacity-100'
+                                          ? 'border-[#818CF8] opacity-100'
+                                          : 'border-white/10 opacity-55 hover:opacity-100'
                                       }`}
                                     >
                                       <img
@@ -803,7 +839,7 @@ const Portfolio = () => {
                         <div className="space-y-5">
                           <div>
                             <h4 className="ds-label mb-2">Overview</h4>
-                            <p className="text-[15.5px] leading-[1.72] text-[#475569]">
+                            <p className="text-[15px] leading-[1.72] text-[#A1A6B4]">
                               {selectedProject.longDescription}
                             </p>
                           </div>
@@ -814,7 +850,7 @@ const Portfolio = () => {
                               {selectedProject.technologies.map((tech) => (
                                 <li
                                   key={tech}
-                                  className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-[12.5px] font-mono text-[#0F172A]"
+                                  className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.10] text-[12px] font-mono text-[#F4F5F7]"
                                 >
                                   {tech}
                                 </li>
@@ -823,7 +859,7 @@ const Portfolio = () => {
                           </div>
                         </div>
 
-                        <div className="pt-5 border-t border-slate-200/80 flex flex-wrap gap-2.5">
+                        <div className="pt-5 border-t border-white/[0.08] flex flex-wrap gap-2.5">
                           {selectedProject.demo && (
                             <a
                               id="modal-project-demo-btn"

@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedinIn, FaTwitter, FaFacebookF } from 'react-icons/fa';
 import {
   FiCheck,
   FiCopy,
-  FiDownload,
+  FiFileText,
   FiMail,
   FiMapPin,
   FiPhone,
@@ -112,11 +112,11 @@ const Contact = () => {
   };
 
   const inputClasses = (field) =>
-    `block w-full px-3.5 py-2.5 bg-white border ${
+    `block w-full px-3.5 py-2.5 bg-[#07080C] border ${
       errors[field]
-        ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100'
-        : 'border-slate-200 focus:border-[#7C4DE8] focus:ring-2 focus:ring-[#7C4DE8]/15'
-    } rounded-xl text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none transition-all duration-150`;
+        ? 'border-rose-500/70 focus:border-rose-400 focus:ring-2 focus:ring-rose-500/20'
+        : 'border-white/[0.10] focus:border-[#818CF8] focus:ring-2 focus:ring-[#818CF8]/20'
+    } rounded-xl text-base sm:text-sm text-[#F4F5F7] placeholder:text-[#6C7282] focus:outline-none transition-all duration-150`;
 
   const emailItems = [
     { label: 'Work Email', value: PROFILE.workEmail },
@@ -127,11 +127,11 @@ const Contact = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative bg-[#FAF9FF] border-t border-slate-200/75 py-14 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative bg-[#060608] border-t border-white/[0.07] py-14 sm:py-20 lg:py-24 overflow-x-clip"
     >
       {/* Subtle Architectural Grid Backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-60"
+        className="pointer-events-none absolute inset-0 bg-grid-obsidian opacity-65"
         aria-hidden="true"
       />
 
@@ -142,12 +142,12 @@ const Contact = () => {
             <p className="ds-pill">Contact</p>
             <h2
               id="contact-heading"
-              className="font-display section-title font-extrabold text-[#0F172A] mt-3.5"
+              className="font-display section-title font-bold text-[#F4F5F7] mt-4"
             >
               Let&apos;s build something{' '}
-              <span className="text-[#7C3AED]">meaningful.</span>
+              <span className="text-[#818CF8]">meaningful.</span>
             </h2>
-            <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.72] text-[#475569]">
+            <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.72] text-[#A1A6B4]">
               Have a software engineering opportunity, SaaS project, or
               collaboration in mind? Reach out directly via email or use the
               message form.
@@ -164,22 +164,24 @@ const Contact = () => {
               <a
                 href={PROFILE.resumeUrl}
                 id="contact-resume-btn"
-                download={PROFILE.resumeDownloadName}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Adil Hussain's resume PDF"
                 className="ds-btn-outline min-h-11 px-4 text-sm"
               >
-                <FiDownload className="w-4 h-4" aria-hidden="true" />
-                Resume
+                <FiFileText className="w-4 h-4" aria-hidden="true" />
+                View Resume
               </a>
             </div>
 
-            {/* Elevated Contact Micro-Cards */}
+            {/* Obsidian Contact Micro-Cards */}
             <dl className="mt-8 space-y-2.5">
               {emailItems.map((item) => {
                 const isCopied = copiedEmail === item.value;
                 return (
                   <div
                     key={item.value}
-                    className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors"
+                    className="rounded-xl bg-[#0C0D11] border border-white/[0.08] p-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:border-white/[0.16] transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="ds-tile w-9 h-9">
@@ -190,7 +192,7 @@ const Contact = () => {
                         <dd className="mt-0.5">
                           <a
                             href={`mailto:${item.value}`}
-                            className="text-[14.5px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors break-all"
+                            className="text-[14.5px] font-medium text-[#F4F5F7] hover:text-[#A5B4FC] transition-colors break-all"
                           >
                             {item.value}
                           </a>
@@ -202,10 +204,10 @@ const Contact = () => {
                       type="button"
                       onClick={() => handleCopyEmail(item.value)}
                       aria-label={`Copy ${item.label} ${item.value}`}
-                      className={`flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors min-h-9 cursor-pointer ${
+                      className={`flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-mono font-medium transition-colors min-h-9 cursor-pointer ${
                         isCopied
-                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                          : 'bg-[#FAF9FF] border-slate-200 text-[#475569] hover:border-[#7C4DE8]/45 hover:text-[#6938D6]'
+                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                          : 'bg-white/[0.04] border-white/[0.10] text-[#D4D8E3] hover:border-white/[0.24] hover:text-white'
                       }`}
                     >
                       {isCopied ? (
@@ -224,7 +226,7 @@ const Contact = () => {
                 );
               })}
 
-              <div className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex items-center gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors">
+              <div className="rounded-xl bg-[#0C0D11] border border-white/[0.08] p-3.5 flex items-center gap-3 hover:border-white/[0.16] transition-colors">
                 <span className="ds-tile w-9 h-9">
                   <FiPhone className="w-4 h-4" aria-hidden="true" />
                 </span>
@@ -233,7 +235,7 @@ const Contact = () => {
                   <dd className="mt-0.5">
                     <a
                       href={`tel:${PROFILE.phone}`}
-                      className="text-[14.5px] font-semibold text-[#0F172A] hover:text-[#6938D6] transition-colors"
+                      className="text-[14.5px] font-medium text-[#F4F5F7] hover:text-[#A5B4FC] transition-colors"
                     >
                       {PROFILE.phone}
                     </a>
@@ -241,13 +243,13 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-white border border-slate-200/85 p-3.5 flex items-center gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)] hover:border-[#DDCCFF] transition-colors">
+              <div className="rounded-xl bg-[#0C0D11] border border-white/[0.08] p-3.5 flex items-center gap-3 hover:border-white/[0.16] transition-colors">
                 <span className="ds-tile w-9 h-9">
                   <FiMapPin className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
                   <dt className="ds-label">Location</dt>
-                  <dd className="text-[14.5px] font-semibold text-[#0F172A] mt-0.5">
+                  <dd className="text-[14.5px] font-medium text-[#F4F5F7] mt-0.5">
                     {PROFILE.location}
                   </dd>
                 </div>
@@ -265,7 +267,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer me"
                     aria-label={`Connect with Adil Hussain on ${item.label}`}
-                    className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 inline-flex items-center justify-center text-[#475569] hover:text-[#7C4DE8] hover:border-[#DDCCFF] hover:bg-[#F7F3FF] transition-colors"
+                    className="w-10 h-10 rounded-xl bg-[#0C0D11] border border-white/[0.08] inline-flex items-center justify-center text-[#A1A6B4] hover:text-white hover:border-white/[0.22] hover:bg-[#12141A] transition-colors"
                   >
                     <Icon className="w-[16px] h-[16px]" aria-hidden="true" />
                   </a>
@@ -274,18 +276,18 @@ const Contact = () => {
             </div>
           </Reveal>
 
-          {/* Right Column — Elevated Form Card with Accent Edge */}
+          {/* Right Column — Machined Obsidian Form Card */}
           <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="rounded-2xl bg-white border border-slate-200/85 overflow-hidden shadow-[0_24px_64px_-28px_rgba(124,77,232,0.18)]">
+            <div className="ds-card-flush shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_28px_72px_-28px_rgba(0,0,0,0.95)]">
               <div
-                className="h-[3px] w-full bg-gradient-to-r from-[#7C4DE8] via-[#915EFF] to-[#38BDF8]"
+                className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#818CF8]/75 to-transparent"
                 aria-hidden="true"
               />
               <div className="p-5 sm:p-9">
-                <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-[#0F172A]">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-[#F4F5F7]">
                   Send a message
                 </h3>
-                <p className="text-[14.5px] text-[#64748B] mt-1 mb-7">
+                <p className="text-[14.5px] text-[#6C7282] mt-1 mb-7">
                   Fill out the form below and I will respond as soon as possible.
                 </p>
 
@@ -299,7 +301,7 @@ const Contact = () => {
                     <div>
                       <label
                         htmlFor="contact-fullname-input"
-                        className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                        className="block mb-1.5 text-sm font-medium text-[#D4D8E3]"
                       >
                         Full Name
                       </label>
@@ -314,7 +316,7 @@ const Contact = () => {
                         autoComplete="name"
                       />
                       {errors.fullName && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-400">
                           {errors.fullName}
                         </p>
                       )}
@@ -323,7 +325,7 @@ const Contact = () => {
                     <div>
                       <label
                         htmlFor="contact-phone-input"
-                        className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                        className="block mb-1.5 text-sm font-medium text-[#D4D8E3]"
                       >
                         Phone Number
                       </label>
@@ -338,7 +340,7 @@ const Contact = () => {
                         autoComplete="tel"
                       />
                       {errors.phoneNumber && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-400">
                           {errors.phoneNumber}
                         </p>
                       )}
@@ -348,7 +350,7 @@ const Contact = () => {
                   <div>
                     <label
                       htmlFor="contact-email-input"
-                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                      className="block mb-1.5 text-sm font-medium text-[#D4D8E3]"
                     >
                       Email Address
                     </label>
@@ -363,7 +365,7 @@ const Contact = () => {
                       autoComplete="email"
                     />
                     {errors.email && (
-                      <p className="mt-1.5 text-xs font-medium text-rose-600">
+                      <p className="mt-1.5 text-xs font-medium text-rose-400">
                         {errors.email}
                       </p>
                     )}
@@ -372,7 +374,7 @@ const Contact = () => {
                   <div>
                     <label
                       htmlFor="contact-message-input"
-                      className="block mb-1.5 text-sm font-semibold text-[#0F172A]"
+                      className="block mb-1.5 text-sm font-medium text-[#D4D8E3]"
                     >
                       Message
                     </label>
@@ -386,7 +388,7 @@ const Contact = () => {
                       placeholder="Write your message here..."
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-xs font-medium text-rose-600">
+                      <p className="mt-1.5 text-xs font-medium text-rose-400">
                         {errors.message}
                       </p>
                     )}
@@ -402,7 +404,7 @@ const Contact = () => {
                     {isSending ? (
                       <>
                         <svg
-                          className="animate-spin h-4 w-4 text-white"
+                          className="animate-spin h-4 w-4 text-[#060608]"
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
                           viewBox="0 0 24 24"
@@ -435,7 +437,7 @@ const Contact = () => {
                   {isSent && (
                     <div
                       role="status"
-                      className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-sm font-medium flex items-center gap-2"
+                      className="p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 text-sm font-medium flex items-center gap-2"
                     >
                       <FiCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>
@@ -447,7 +449,7 @@ const Contact = () => {
                   {sendError && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-700 text-sm font-medium"
+                      className="p-3.5 rounded-xl bg-rose-500/12 border border-rose-500/30 text-rose-300 text-sm font-medium"
                     >
                       {sendError}
                     </div>

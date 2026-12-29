@@ -65,7 +65,11 @@ describe('Portfolio App', () => {
     });
 
     expect(document.querySelector('#home figcaption')).toBeNull();
-    expect(document.querySelector('footer')).toHaveClass('bg-white');
+    expect(document.querySelector('footer')).toHaveClass('bg-[#060608]');
+    expect(
+      within(document.querySelector('footer')).queryByText(/Back to top/i)
+    ).toBeNull();
+    expect(document.getElementById('scroll-to-top-btn')).toBeInTheDocument();
 
     const portfolio = within(document.getElementById('portfolio'));
     PROJECTS.forEach((project) => {
@@ -87,18 +91,16 @@ describe('Portfolio App', () => {
         item.url
       );
     });
-    expect(document.getElementById('nav-resume-btn')).toHaveAttribute(
-      'href',
-      '/resume10.pdf'
-    );
-    expect(document.getElementById('hero-resume-btn')).toHaveAttribute(
-      'href',
-      '/resume10.pdf'
-    );
-    expect(document.getElementById('contact-resume-btn')).toHaveAttribute(
-      'href',
-      '/resume10.pdf'
-    );
+    ['nav-resume-btn', 'hero-resume-btn', 'contact-resume-btn'].forEach((id) => {
+      const link = document.getElementById(id);
+      expect(link).toHaveAttribute('href', '/resume10.pdf');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).not.toHaveAttribute('download');
+    });
+    expect(document.getElementById('hero-resume-btn')).toHaveTextContent(/View Resume/i);
+    expect(document.querySelectorAll('header nav a[href="#contact"]')).toHaveLength(1);
+    expect(document.getElementById('nav-contact-cta')).toBeInTheDocument();
   });
 
   test('balances unpaired final project and renders fallback when thumbnail fails', () => {
@@ -133,6 +135,7 @@ describe('Portfolio App', () => {
     );
 
     const portfolio = within(document.getElementById('portfolio'));
+    expect(document.querySelector('#portfolio [role="tablist"]')).toHaveClass('flex-nowrap');
     fireEvent.click(portfolio.getByRole('tab', { name: /AI, ML & Data Science/i }));
     expect(portfolio.getByText(/CardioAI/i)).toBeInTheDocument();
     expect(portfolio.getByText(/Hik-AI/i)).toBeInTheDocument();
@@ -282,5 +285,39 @@ describe('Portfolio App', () => {
       'href',
       'https://www.adilhussa1n.online/'
     );
+  });
+
+  test('opens Command Palette on Ctrl+K, filters results, and closes on Escape', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    const skillsSection = document.getElementById('skills');
+    const skillsTablist = skillsSection.querySelector('[role="tablist"]');
+    expect(skillsTablist).toHaveClass('flex-nowrap');
+    const skills = within(skillsSection);
+    expect(skillsSection.querySelectorAll('h3')).toHaveLength(6);
+    fireEvent.click(skills.getByRole('tab', { name: /Frontend/i }));
+    expect(skillsSection.querySelectorAll('h3')).toHaveLength(1);
+    fireEvent.click(skills.getByRole('tab', { name: /All/i }));
+    expect(skillsSection.querySelectorAll('h3')).toHaveLength(6);
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const dialog = screen.getByRole('dialog', { name: /Command palette/i });
+    expect(dialog).toBeInTheDocument();
+
+    const input = document.getElementById('command-palette-input');
+    fireEvent.change(input, { target: { value: 'CardioAI' } });
+    expect(within(dialog).getByText(/CardioAI/i)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/JobNest/i)).not.toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: /Command palette/i })
+      ).not.toBeInTheDocument();
+    });
   });
 });

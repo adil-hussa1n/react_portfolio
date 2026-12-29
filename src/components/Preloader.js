@@ -78,17 +78,17 @@ const Preloader = ({ onComplete, forceShow = false }) => {
         opacity: 0,
         transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
       }}
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-white hero-bg-glow px-4 select-none overflow-hidden"
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#060608] hero-spotlight px-4 select-none overflow-hidden"
     >
-      {/* Subtle Architectural Dot Grid */}
+      {/* Fine Dark Architectural Grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+        className="pointer-events-none absolute inset-0 bg-grid-obsidian"
         aria-hidden="true"
       />
 
-      {/* Ambient Violet Glow Behind Window */}
+      {/* Ambient Indigo Core Glow */}
       <div
-        className="pointer-events-none absolute w-[420px] h-[420px] rounded-full bg-[#7C4DE8]/[0.12] blur-3xl"
+        className="pointer-events-none absolute w-[420px] h-[420px] rounded-full bg-[#6366F1]/[0.14] blur-3xl"
         aria-hidden="true"
       />
 
@@ -96,17 +96,17 @@ const Preloader = ({ onComplete, forceShow = false }) => {
         initial={{ opacity: 0.95, y: 10, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 max-w-[450px] w-full rounded-[24px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_32px_80px_-28px_rgba(124,77,232,0.28)] overflow-hidden"
+        className="relative z-10 max-w-[440px] w-full rounded-[24px] bg-[#0C0D11]/95 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_-24px_rgba(0,0,0,0.95)] overflow-hidden"
       >
         {/* Top Window Chrome Bar */}
-        <div className="px-5 py-3.5 bg-[#FAF9FF] border-b border-slate-200/80 flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 bg-[#0A0B0F] border-b border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
             </div>
-            <span className="font-mono text-[11px] font-medium text-[#64748B] truncate">
+            <span className="font-mono text-[11px] font-medium text-[#A1A6B4] truncate">
               portfolio.sys &mdash; boot
             </span>
           </div>
@@ -114,13 +114,13 @@ const Preloader = ({ onComplete, forceShow = false }) => {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] border shrink-0 transition-colors duration-200 ${
               isReady
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-                : 'bg-[#F7F3FF] text-[#6938D6] border-[#EFE7FF]'
+                ? 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30'
+                : 'bg-[#818CF8]/12 text-[#A5B4FC] border-[#818CF8]/30'
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isReady ? 'bg-emerald-500' : 'bg-[#7C4DE8] animate-pulse'
+                isReady ? 'bg-emerald-400' : 'bg-[#818CF8] animate-pulse'
               }`}
               aria-hidden="true"
             />
@@ -135,7 +135,6 @@ const Preloader = ({ onComplete, forceShow = false }) => {
             className="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-5 flex items-center justify-center"
             aria-hidden="true"
           >
-            {/* Slow Rotating Dashed Orbit Ring */}
             <svg
               viewBox="0 0 96 96"
               className="absolute inset-0 w-full h-full animate-[spin_12s_linear_infinite]"
@@ -145,14 +144,13 @@ const Preloader = ({ onComplete, forceShow = false }) => {
                 cy="48"
                 r="45"
                 fill="none"
-                stroke="#C4A5FF"
+                stroke="#818CF8"
                 strokeWidth="1.2"
                 strokeDasharray="4 6"
-                strokeOpacity="0.8"
+                strokeOpacity="0.45"
               />
             </svg>
 
-            {/* Progress Arc Ring */}
             <svg
               viewBox="0 0 96 96"
               className="absolute inset-0 w-full h-full -rotate-90"
@@ -162,16 +160,16 @@ const Preloader = ({ onComplete, forceShow = false }) => {
                 cy="48"
                 r={RING_RADIUS}
                 fill="none"
-                stroke="#EFE7FF"
-                strokeWidth="3.5"
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="3.2"
               />
               <circle
                 cx="48"
                 cy="48"
                 r={RING_RADIUS}
                 fill="none"
-                stroke={isReady ? '#10B981' : '#7C4DE8'}
-                strokeWidth="3.5"
+                stroke={isReady ? '#34D399' : '#818CF8'}
+                strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeDasharray={RING_CIRCUMFERENCE}
                 strokeDashoffset={ringDashOffset}
@@ -179,19 +177,18 @@ const Preloader = ({ onComplete, forceShow = false }) => {
               />
             </svg>
 
-            {/* Inner Glowing Code Core */}
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7C4DE8] to-[#6938D6] text-white font-mono font-bold text-lg tracking-tight flex items-center justify-center shadow-[0_14px_30px_-8px_rgba(124,77,232,0.58)]">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#12141A] border border-white/[0.14] text-[#F4F5F7] font-mono font-bold text-base sm:text-lg tracking-tight flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-8px_rgba(99,102,241,0.5)]">
               &lt;/&gt;
             </div>
           </div>
 
-          {/* 12-Segment Gradient Progress Bar */}
+          {/* 12-Segment Progress Bar */}
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.1em] text-[#64748B]">
+              <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.1em] text-[#6C7282]">
                 System Initialization
               </span>
-              <span className="font-mono text-[14px] font-bold text-[#6938D6] tabular-nums">
+              <span className="font-mono text-[14px] font-bold text-[#F4F5F7] tabular-nums">
                 {progress}%
               </span>
             </div>
@@ -205,29 +202,29 @@ const Preloader = ({ onComplete, forceShow = false }) => {
                 return (
                   <span
                     key={i}
-                    className={`h-2.5 rounded-full transition-all duration-150 ${
+                    className={`h-2 rounded-full transition-all duration-150 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#7C4DE8] to-[#915EFF] shadow-[0_2px_10px_rgba(124,77,232,0.38)]'
-                        : 'bg-[#F3EEFF] border border-[#EFE7FF]'
+                        ? 'bg-gradient-to-r from-[#6366F1] to-[#A5B4FC] shadow-[0_0_10px_rgba(129,140,248,0.5)]'
+                        : 'bg-white/[0.06] border border-white/[0.05]'
                     }`}
                   />
                 );
               })}
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#64748B] tabular-nums">
+            <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#6C7282] tabular-nums">
               <span>CORE_INIT</span>
               <span>
                 STEPS {completedCount}/{BOOT_STEPS.length}
               </span>
-              <span className={isReady ? 'text-emerald-600 font-semibold' : ''}>
+              <span className={isReady ? 'text-emerald-400 font-semibold' : ''}>
                 {isReady ? 'READY' : 'LOADING'}
               </span>
             </div>
           </div>
 
-          {/* High-Contrast Dark Midnight-Indigo Boot Terminal */}
-          <div className="mt-4 sm:mt-5 rounded-2xl bg-[#0E0D22] border border-[#7C4DE8]/25 p-3 sm:p-4 font-mono text-[11px] sm:text-[11.5px] space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          {/* Live Boot Console */}
+          <div className="mt-4 sm:mt-5 rounded-2xl bg-[#07080B] border border-white/[0.08] p-3 sm:p-4 font-mono text-[11px] sm:text-[11.5px] space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
             {BOOT_STEPS.slice(0, currentStep + 1).map((step, idx) => {
               const isDone = idx < currentStep || isReady;
               return (
@@ -243,7 +240,7 @@ const Preloader = ({ onComplete, forceShow = false }) => {
                       />
                     ) : (
                       <span
-                        className="text-[#A87BFF] font-bold w-3.5 text-center shrink-0"
+                        className="text-[#818CF8] font-bold w-3.5 text-center shrink-0"
                         aria-hidden="true"
                       >
                         &gt;
@@ -251,16 +248,14 @@ const Preloader = ({ onComplete, forceShow = false }) => {
                     )}
                     <span
                       className={`truncate ${
-                        isDone
-                          ? 'text-slate-300'
-                          : 'text-white font-semibold'
+                        isDone ? 'text-[#A1A6B4]' : 'text-[#F4F5F7] font-semibold'
                       }`}
                     >
                       {step}
                     </span>
                     {!isDone && (
                       <span
-                        className="inline-block w-1.5 h-3.5 bg-[#915EFF] animate-pulse shrink-0"
+                        className="inline-block w-1.5 h-3.5 bg-[#818CF8] animate-pulse shrink-0"
                         aria-hidden="true"
                       />
                     )}

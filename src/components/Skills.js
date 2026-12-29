@@ -44,6 +44,7 @@ import {
   FiCpu,
   FiDatabase,
   FiEye,
+  FiGrid,
   FiLayers,
   FiLayout,
   FiServer,
@@ -120,11 +121,18 @@ const Skills = () => {
       ? SKILL_CATEGORIES
       : SKILL_CATEGORIES.filter((c) => c.id === selectedCategory);
 
+  const totalSkills = SKILL_CATEGORIES.reduce(
+    (sum, category) => sum + category.skills.length,
+    0
+  );
+
   const filterOptions = [
-    { id: 'all', label: 'All' },
+    { id: 'all', label: 'All', count: totalSkills, icon: FiGrid },
     ...SKILL_CATEGORIES.map((c) => ({
       id: c.id,
       label: SHORT_LABELS[c.id] || c.title,
+      count: c.skills.length,
+      icon: CATEGORY_ICONS[c.id] || FiCode,
     })),
   ];
 
@@ -132,65 +140,95 @@ const Skills = () => {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="bg-[#FAF9FF] border-t border-slate-200/75 py-14 sm:py-20 lg:py-24"
+      className="bg-[#060608] border-t border-white/[0.07] py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="ds-pill">Capabilities</p>
-            <h2
-              id="skills-heading"
-              className="font-display section-title font-extrabold text-[#0F172A] mt-3.5"
-            >
-              Technical <span className="text-[#7C3AED]">Skills</span>
-            </h2>
-            <p className="mt-3.5 text-[16px] sm:text-[17px] text-[#475569] leading-[1.7]">
-              Technologies and tools I use across production full-stack software
-              and independent machine learning projects.
-            </p>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="ds-pill">Capabilities</p>
+              <h2
+                id="skills-heading"
+                className="font-display section-title font-bold text-[#F4F5F7] mt-4"
+              >
+                Technical <span className="text-[#818CF8]">Skills</span>
+              </h2>
+              <p className="mt-3.5 text-[16px] sm:text-[17px] text-[#A1A6B4] leading-[1.7]">
+                Technologies and tools I use across production full-stack software
+                and independent machine learning projects.
+              </p>
+            </div>
+
+            <div className="self-start sm:self-end shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#0C0D11] border border-white/[0.08] px-3.5 py-2 font-mono text-[12px] text-[#A1A6B4] tabular-nums">
+              <span className="text-[#F4F5F7] font-medium">{totalSkills}</span>
+              <span>technologies</span>
+              <span className="text-white/20" aria-hidden="true">&middot;</span>
+              <span className="text-[#F4F5F7] font-medium">
+                {SKILL_CATEGORIES.length}
+              </span>
+              <span>domains</span>
+            </div>
           </div>
 
-          {/* Interactive Category Focus Filter */}
-          <div
-            role="tablist"
-            aria-label="Filter technical skills by category"
-            className="bg-white border border-slate-200/85 p-1 rounded-xl inline-flex flex-wrap gap-1 w-full lg:w-auto self-start lg:self-auto shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]"
-          >
-            {filterOptions.map((option) => {
-              const active = selectedCategory === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(option.id)}
-                  className={`relative px-3 py-1.5 rounded-lg text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer ${
-                    active
-                      ? 'text-white'
-                      : 'text-[#475569] hover:text-[#0F172A]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="skills-active-tab"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-lg bg-gradient-to-b from-[#8658F0] to-[#7442E3] shadow-sm -z-0"
+          {/* Single-Row Aligned Segmented Filter Bar */}
+          <div className="mt-7 sm:mt-8 w-full overflow-x-auto pb-1 -mb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              role="tablist"
+              aria-label="Filter technical skills by category"
+              className="bg-[#0C0D11] border border-white/[0.09] p-1.5 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_40px_-20px_rgba(0,0,0,0.9)] inline-flex flex-nowrap lg:flex lg:w-full items-center gap-1 min-w-max lg:min-w-0"
+            >
+              {filterOptions.map((option) => {
+                const active = selectedCategory === option.id;
+                const OptionIcon = option.icon;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(option.id)}
+                    className={`relative inline-flex lg:flex-auto items-center justify-center gap-2 px-3.5 py-2 min-h-10 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                      active
+                        ? 'text-[#060608] font-semibold'
+                        : 'text-[#A1A6B4] hover:text-white hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="skills-active-tab"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-xl bg-[#F4F5F7] shadow-[0_2px_10px_rgba(0,0,0,0.28)] z-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <OptionIcon
+                      className={`relative z-10 w-3.5 h-3.5 shrink-0 ${
+                        active ? 'text-[#060608]/80' : 'text-[#6C7282]'
+                      }`}
                       aria-hidden="true"
                     />
-                  )}
-                  <span className="relative z-10">{option.label}</span>
-                </button>
-              );
-            })}
+                    <span className="relative z-10">{option.label}</span>
+                    <span
+                      className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.5 rounded-md tabular-nums leading-none ${
+                        active
+                          ? 'bg-black/10 text-[#060608]'
+                          : 'bg-white/[0.06] text-[#A1A6B4]'
+                      }`}
+                    >
+                      {option.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
-        {/* Elevated White Bento Grid */}
+        {/* Elevated Obsidian Bento Grid */}
         <div
           className={`mt-10 sm:mt-12 grid gap-5 sm:gap-6 ${
             visibleCategories.length === 1
-              ? 'grid-cols-1 max-w-2xl'
+              ? 'grid-cols-1'
               : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
           }`}
         >
@@ -207,11 +245,11 @@ const Skills = () => {
                           aria-hidden="true"
                         />
                       </span>
-                      <h3 className="font-display text-[15.5px] sm:text-[16px] font-bold tracking-[-0.015em] text-[#0F172A] truncate">
+                      <h3 className="font-display text-[15.5px] sm:text-[16px] font-semibold tracking-[-0.015em] text-[#F4F5F7] truncate">
                         {category.title}
                       </h3>
                     </div>
-                    <span className="font-mono text-[11px] font-semibold text-[#6938D6] bg-[#F7F3FF] border border-[#EFE7FF] px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-[#A5B4FC] bg-[#818CF8]/10 border border-[#818CF8]/25 px-2 py-0.5 rounded-md tabular-nums shrink-0">
                       {String(category.skills.length).padStart(2, '0')}
                     </span>
                   </div>
@@ -222,11 +260,11 @@ const Skills = () => {
                       return (
                         <li
                           key={skill}
-                          className="group/chip inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FAF9FF] border border-slate-200/85 text-[13px] sm:text-[13.5px] font-medium text-[#0F172A] transition-all duration-150 hover:border-[#C4A5FF] hover:bg-[#F7F3FF] hover:-translate-y-[1px]"
+                          className="group/chip inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#12141A] border border-white/[0.08] text-[13px] sm:text-[13.5px] font-medium text-[#D4D8E3] transition-all duration-150 hover:border-[#818CF8]/45 hover:bg-[#181B24] hover:text-white hover:-translate-y-[1px]"
                         >
                           {Icon && (
                             <Icon
-                              className="w-4 h-4 text-[#475569] group-hover/chip:text-[#7C4DE8] transition-colors duration-150 shrink-0"
+                              className="w-4 h-4 text-[#A1A6B4] group-hover/chip:text-[#A5B4FC] transition-colors duration-150 shrink-0"
                               aria-hidden="true"
                             />
                           )}
