@@ -29,6 +29,10 @@ const PROJECT_CATEGORY_ICONS = {
   mobile: FiSmartphone,
 };
 
+const PROJECT_MOBILE_LABELS = {
+  ai: 'AI & ML',
+};
+
 const ProjectFallback = ({ project }) => (
   <div className="absolute inset-0 bg-[#12141A] flex flex-col justify-between p-5 text-left">
     <div className="flex items-center justify-between gap-2">
@@ -269,58 +273,71 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="mt-7 sm:mt-8 w-full overflow-x-auto pb-1 -mb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <div
-                role="tablist"
-                aria-label="Filter projects by category"
-                className="bg-[#0C0D11] border border-white/[0.09] p-1.5 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_40px_-20px_rgba(0,0,0,0.9)] inline-flex flex-nowrap md:flex md:w-full items-center gap-1 min-w-max md:min-w-0"
-              >
-                {PROJECT_CATEGORIES.map((cat) => {
-                  const active = filter === cat.id;
-                  const count = getCategoryCount(cat.id);
-                  const CatIcon = PROJECT_CATEGORY_ICONS[cat.id] || FiGrid;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      id={`portfolio-filter-${cat.id}`}
-                      onClick={() => setFilter(cat.id)}
-                      className={`relative inline-flex md:flex-auto items-center justify-center gap-2 px-3.5 py-2 min-h-10 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                        active
-                          ? 'text-[#060608] font-semibold'
-                          : 'text-[#A1A6B4] hover:text-white hover:bg-white/[0.04]'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="portfolio-active-tab"
-                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute inset-0 rounded-xl bg-[#F4F5F7] shadow-[0_2px_10px_rgba(0,0,0,0.28)] z-0"
-                          aria-hidden="true"
-                        />
-                      )}
+            {/* Responsive 2x2 Grid on Mobile, Single-Row Bar on Desktop */}
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="mt-7 sm:mt-8 w-full bg-[#0C0D11] border border-white/[0.09] p-1.5 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_40px_-20px_rgba(0,0,0,0.9)] grid grid-cols-2 md:flex md:flex-nowrap md:items-center gap-1.5 md:gap-1"
+            >
+              {PROJECT_CATEGORIES.map((cat) => {
+                const active = filter === cat.id;
+                const count = getCategoryCount(cat.id);
+                const CatIcon = PROJECT_CATEGORY_ICONS[cat.id] || FiGrid;
+                const mobileLabel = PROJECT_MOBILE_LABELS[cat.id];
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    id={`portfolio-filter-${cat.id}`}
+                    onClick={() => setFilter(cat.id)}
+                    className={`relative inline-flex items-center justify-between md:justify-center md:flex-auto gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 min-h-10 rounded-xl text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                      active
+                        ? 'text-[#060608] font-semibold'
+                        : 'text-[#A1A6B4] hover:text-white hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="portfolio-active-tab"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-xl bg-[#F4F5F7] shadow-[0_2px_10px_rgba(0,0,0,0.28)] z-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
                       <CatIcon
-                        className={`relative z-10 w-3.5 h-3.5 shrink-0 ${
+                        className={`w-3.5 h-3.5 shrink-0 ${
                           active ? 'text-[#060608]/80' : 'text-[#6C7282]'
                         }`}
                         aria-hidden="true"
                       />
-                      <span className="relative z-10">{cat.name}</span>
-                      <span
-                        className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.5 rounded-md tabular-nums leading-none ${
-                          active
-                            ? 'bg-black/10 text-[#060608]'
-                            : 'bg-white/[0.06] text-[#A1A6B4]'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      {mobileLabel ? (
+                        <>
+                          <span aria-hidden="true" className="sm:hidden truncate">
+                            {mobileLabel}
+                          </span>
+                          <span className="sr-only sm:not-sr-only sm:inline truncate">
+                            {cat.name}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="truncate">{cat.name}</span>
+                      )}
+                    </span>
+                    <span
+                      className={`relative z-10 font-mono text-[10.5px] px-1.5 py-0.5 rounded-md tabular-nums leading-none shrink-0 ${
+                        active
+                          ? 'bg-black/10 text-[#060608]'
+                          : 'bg-white/[0.06] text-[#A1A6B4]'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </Reveal>
 

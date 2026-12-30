@@ -64,6 +64,10 @@ describe('Portfolio App', () => {
       expect(img.getAttribute('src')).toBeTruthy();
     });
 
+    expect(document.getElementById('nav-brand-logo')).toHaveTextContent('ADIL');
+    expect(document.querySelector('#nav-brand-logo svg')).toBeInTheDocument();
+    expect(document.querySelector('#nav-brand-logo svg')).toHaveClass('brand-logo-float');
+    expect(document.querySelector('.brand-cube')).toBeNull();
     expect(document.querySelector('#home figcaption')).toBeNull();
     expect(document.querySelector('footer')).toHaveClass('bg-[#060608]');
     expect(
@@ -135,7 +139,11 @@ describe('Portfolio App', () => {
     );
 
     const portfolio = within(document.getElementById('portfolio'));
-    expect(document.querySelector('#portfolio [role="tablist"]')).toHaveClass('flex-nowrap');
+    expect(document.querySelector('#portfolio [role="tablist"]')).toHaveClass(
+      'grid',
+      'grid-cols-2',
+      'md:flex-nowrap'
+    );
     fireEvent.click(portfolio.getByRole('tab', { name: /AI, ML & Data Science/i }));
     expect(portfolio.getByText(/CardioAI/i)).toBeInTheDocument();
     expect(portfolio.getByText(/Hik-AI/i)).toBeInTheDocument();
@@ -152,7 +160,7 @@ describe('Portfolio App', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
   });
 
-  test('verifies contact email copy, form validation, and mobile navigation', async () => {
+  test('verifies contact email copy, direct contact layout, and mobile navigation', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <App />
@@ -171,12 +179,9 @@ describe('Portfolio App', () => {
       expect(screen.getByText(/Copied/i)).toBeInTheDocument();
     });
 
-    // Empty form validation
-    fireEvent.click(document.getElementById('contact-submit-btn'));
-    expect(screen.getByText(/Full name is required/i)).toBeInTheDocument();
-    expect(screen.getByText(/Phone number is required/i)).toBeInTheDocument();
-    expect(screen.getByText(/Email address is required/i)).toBeInTheDocument();
-    expect(screen.getByText(/Message is required/i)).toBeInTheDocument();
+    // Direct contact layout (no message form)
+    expect(document.querySelector('#contact form')).toBeNull();
+    expect(screen.queryByText(/Send a message/i)).not.toBeInTheDocument();
 
     // Mobile menu toggle + Escape dismissal
     const toggle = document.getElementById('mobile-menu-toggle-btn');
@@ -296,7 +301,12 @@ describe('Portfolio App', () => {
 
     const skillsSection = document.getElementById('skills');
     const skillsTablist = skillsSection.querySelector('[role="tablist"]');
-    expect(skillsTablist).toHaveClass('flex-nowrap');
+    expect(skillsTablist).toHaveClass(
+      'grid',
+      'grid-cols-2',
+      'sm:grid-cols-3',
+      'lg:flex-nowrap'
+    );
     const skills = within(skillsSection);
     expect(skillsSection.querySelectorAll('h3')).toHaveLength(6);
     fireEvent.click(skills.getByRole('tab', { name: /Frontend/i }));

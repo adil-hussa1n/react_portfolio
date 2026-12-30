@@ -34,11 +34,12 @@ const Footer = () => {
           <div className="md:col-span-5">
             <a
               href={isHome ? '#home' : '/'}
+              aria-label="Adil Hussain — Return to top"
               className="inline-flex items-center gap-2.5 group"
             >
               <BrandMark3D />
-              <span className="font-display font-bold text-[15.5px] tracking-[-0.02em] text-[#F4F5F7] group-hover:text-white transition-colors">
-                {PROFILE.name}
+              <span className="font-display font-bold text-[15px] tracking-[0.14em] uppercase text-[#F4F5F7] group-hover:text-white transition-colors">
+                ADIL
               </span>
             </a>
             <p className="mt-3.5 text-[14px] text-[#A1A6B4] leading-[1.65] max-w-[36ch]">

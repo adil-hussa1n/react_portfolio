@@ -102,8 +102,8 @@ const Navbar = ({ onOpenCommand }) => {
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
           >
             <BrandMark3D />
-            <span className="font-display font-bold text-[15px] tracking-[-0.02em] text-[#F4F5F7] group-hover:text-white transition-colors">
-              {PROFILE.name}
+            <span className="font-display font-bold text-[15px] tracking-[0.14em] uppercase text-[#F4F5F7] group-hover:text-white transition-colors">
+              ADIL
             </span>
           </a>
 
@@ -118,11 +118,10 @@ const Navbar = ({ onOpenCommand }) => {
                   href={getHref(item.id)}
                   aria-current={active ? 'location' : undefined}
                   onClick={() => isHome && setActiveSection(item.id)}
-                  className={`relative px-3 py-1.5 text-[13.5px] rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                    active
+                  className={`relative px-3 py-1.5 text-[13.5px] rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 ${active
                       ? 'text-white font-semibold'
                       : 'text-[#A1A6B4] font-medium hover:text-white'
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -225,11 +224,10 @@ const Navbar = ({ onOpenCommand }) => {
                         if (isHome) setActiveSection(item.id);
                         setIsOpen(false);
                       }}
-                      className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[15px] font-medium transition-colors ${
-                        active
+                      className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[15px] font-medium transition-colors ${active
                           ? 'bg-white/[0.09] text-white border border-white/[0.10] font-semibold'
                           : 'text-[#A1A6B4] hover:bg-white/[0.05] hover:text-white'
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </a>

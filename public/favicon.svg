@@ -1,0 +1,31 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ribbon-bar" x1="20" y1="37" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9AA8FF" />
+      <stop offset="100%" stop-color="#7C86F9" />
+    </linearGradient>
+    <linearGradient id="ribbon-bar-shadow" x1="24" y1="45" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4C43D8" />
+      <stop offset="100%" stop-color="#312B9A" />
+    </linearGradient>
+    <linearGradient id="ribbon-right" x1="33" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" />
+      <stop offset="48%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#737BFF" />
+    </linearGradient>
+    <linearGradient id="ribbon-left" x1="32" y1="10" x2="13" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0E7FF" />
+      <stop offset="42%" stop-color="#A5B4FC" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#161829" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+
+  <g transform="translate(8 8) scale(0.75)">
+    <path d="M23 37.5 L41 37.5 L43.5 45.5 L20.5 45.5 Z" fill="url(#ribbon-bar)" />
+    <path d="M38.5 37.5 L42.5 45.5 L22.5 45.5 Z" fill="url(#ribbon-bar-shadow)" />
+    <path d="M37.25 10 L54 54 L43.5 54 L31.6 22.8 Z" fill="url(#ribbon-right)" />
+    <path d="M26.75 10 L37.25 10 L20.5 54 L10 54 Z" fill="url(#ribbon-left)" />
+  </g>
+</svg>
